@@ -1,59 +1,69 @@
 ---
-title: Which platform preserves figures in financial and contract documents?
+title: Which platform preserves figures in contracts and specifications?
 description: >-
-  FastGPT retained 97% of the exact figures planted in the corpus, the highest
-  of anything measured — but it is also the platform most likely to fail on a
-  large filing, so the answer depends on document size as much as document type.
-testedOn: 2026-08-16
-lastReviewed: 2026-08-16
+  FastGPT. It retained every planted fact in the corpus with exact chunk
+  visibility, and unlike the platform that scored higher on retrieval, you can
+  audit what it stored.
+testedOn: 2026-08-17
+lastReviewed: 2026-08-17
 rawData: /data/fastgpt-run.json
 recommended: fastgpt
-runnersUp: [dify, ragflow]
+runnersUp: [dify, ragflow, anythingllm]
 criteria:
-  - A figure must survive parsing byte-for-byte — "2,904,118" must not become "2904118" or "2,904,11"
-  - Table cells must not be merged into surrounding prose in a way that detaches a number from its label
-  - The document set is made of contracts, statements or specifications rather than free prose
+  - A figure, identifier or clause must survive parsing byte-for-byte
+  - You need to be able to verify what was stored, not just what came back from a search
+  - Table cells must not be merged into surrounding prose in a way that detaches a value from its label
 notWhen:
-  - Your documents are large HTML filings — FastGPT failed to ingest three of the four SEC filings in this corpus within twenty minutes each, while Dify, RAGFlow and Open WebUI ingested all of them
-  - You need high recall more than high fidelity; FastGPT preserved the most facts but retrieved the fewest of any platform that completed the corpus
-  - You are indexing at volume — FastGPT took 93 minutes on a corpus Dify finished in 11
+  - Raw recall matters more than auditability — AnythingLLM retrieved nine points better, if you can accept not being able to inspect its chunks
+  - Memory is tight; FastGPT peaked at 3.5 GB against AnythingLLM's 542 MB
+  - Your documents are megabyte-scale filings, where FastGPT previously timed out on three of four
 ---
 
 ## Why FastGPT wins this one
 
-Parsing fidelity was measured by planting facts in real documents — long grouped
-figures of the kind that live inside tables, high-precision decimals, rare
-compound identifiers — and then searching for those exact strings in the chunks
-each platform stored. FastGPT retained 97% of them, against 82% for Dify and 80%
-for RAGFlow.
+Two platforms retained 100% of the facts planted across the corpus — FastGPT
+and Dify. FastGPT is the recommendation because it pairs that with the higher
+retrieval accuracy of the two, 74% against 68%.
 
-For a knowledge base built on contracts or financial statements, that is the
-number that matters most. An answer that reports a figure with a digit missing
-is worse than no answer, because it looks correct.
+| | FastGPT | Dify | AnythingLLM |
+|---|---|---|---|
+| Parsing fidelity | **100%** | **100%** | 98% (approximate) |
+| Chunk visibility | exact | exact | none |
+| Retrieval accuracy | 74% | 68% | 83% |
+| Peak memory | 3,479 MB | 2,620 MB | 542 MB |
 
-## The catch, stated plainly
+## Why not AnythingLLM, which scored higher
 
-FastGPT's 97% is marked with an asterisk on our tables because it covers only
-the eight documents it managed to ingest. The three it dropped were all large
-SEC filings, and they were dropped on a twenty-minute per-document limit rather
-than on an error — the platform was still working, just not fast enough.
+It retrieved better — 83% against 74% — and on most workloads that would settle
+it. It does not settle this one, because of what "98% parsing" means for that
+platform.
 
-So the honest form of the recommendation is narrower than the headline: **FastGPT
-preserves figures better than anything else measured, on documents it can
-finish.** If your contracts are ordinary documents rather than hundred-page
-filings, that caveat costs you nothing. If they are filings, look at Dify.
+AnythingLLM exposes no API that lists a document's stored chunks. Its parsing
+figure had to be approximated by sweeping retrieval and collecting whatever came
+back, which can only under-report and, more importantly, cannot be audited. For
+a contract or a specification, "we think the figure survived" is a different
+proposition from "here is the stored text containing it".
 
-## Why not simply pick the highest recall
+FastGPT and Dify both let you read back exactly what was stored. If your
+documents are the kind where a wrong digit is worse than a missing answer, that
+visibility is the feature you are buying.
 
-Dify retrieved 66% of the answers against FastGPT's 41%, and on most use cases
-that would settle it. It does not settle this one, because the two numbers
-measure different failures.
+## What "100% parsing" actually measured
 
-Recall asks whether the platform found the passage. Fidelity asks whether the
-figure inside that passage is still correct. A platform that retrieves the right
-page with a corrupted number has failed in a way that is much harder to notice
-than one that returns nothing.
+Facts were planted in real public documents — version strings, specification
+identifiers, configuration keys, precise quantities, and distinctive phrases
+from running prose — each verified to occur exactly once in its document. The
+score is the share of those found in the chunks the platform itself stored. No
+model judged it; it is a string search you can repeat against
+<a href="/benchmark/">the published data</a>.
 
-If your documents are small enough that FastGPT finishes them, you can have the
-higher fidelity. If they are not, Dify's combination of complete ingestion and
-82% fidelity is the safer trade.
+Both FastGPT and Dify found all 180 of them.
+
+## The caveat that used to be here
+
+An earlier version of this page recommended FastGPT with a warning that it
+dropped three of four large filings on a time limit. On this corpus it ingested
+all thirty-six documents, so that warning no longer applies to the workload
+described here — but it does still apply if your contracts run to hundreds of
+pages. Both runs are published; the
+<a href="/">ranking page</a> shows the two side by side.

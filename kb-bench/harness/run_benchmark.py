@@ -15,6 +15,8 @@ import os
 import subprocess
 import sys
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -109,13 +111,57 @@ def stop_all_except(keep: str, names: list[str]) -> None:
             compose(name, "stop")
 
 
+# Where each platform first answers an HTTP request. A fixed sleep is not good
+# enough: these stacks differ by an order of magnitude in how long they take to
+# accept a connection, and calling the API too early produces a gateway error
+# that would be recorded as the platform failing rather than as the harness
+# being impatient.
+READY_URLS = {
+    "fastgpt": "http://localhost:3000/api/common/system/getInitData",
+    "dify": "http://localhost/console/api/setup",
+    "ragflow": "http://localhost/api/v1/system/version",
+    "anythingllm": "http://localhost:3001/api/ping",
+    "openwebui": "http://localhost:3200/health",
+    "flowise": "http://localhost:3100/api/v1/ping",
+}
+
+
+def wait_ready(name: str, timeout_s: float, floor_s: float = 20.0) -> float:
+    """Block until the platform answers, returning seconds waited."""
+    url = READY_URLS.get(name)
+    started = time.monotonic()
+    if not url:
+        time.sleep(floor_s)
+        return time.monotonic() - started
+
+    deadline = started + timeout_s
+    while time.monotonic() < deadline:
+        try:
+            with urllib.request.urlopen(url, timeout=10) as response:
+                if response.status < 500:
+                    # A first response does not mean every dependency behind it
+                    # is up, so settle briefly before driving the API.
+                    time.sleep(floor_s)
+                    return time.monotonic() - started
+        except urllib.error.HTTPError as exc:
+            if exc.code < 500:
+                time.sleep(floor_s)
+                return time.monotonic() - started
+        except Exception:
+            pass
+        time.sleep(5.0)
+
+    return time.monotonic() - started
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--platforms", default="",
                         help="comma-separated subset; default is all")
     parser.add_argument("--top-k", type=int, default=5)
-    parser.add_argument("--settle", type=int, default=45,
-                        help="seconds to wait after starting a stack")
+    parser.add_argument("--settle", type=int, default=900,
+                        help="how long to wait for a stack to answer before "
+                             "giving up on it")
     parser.add_argument("--index-timeout", type=int, default=600,
                         help="per-document ingestion timeout; a document that "
                              "exceeds it is recorded as failed rather than "
@@ -144,7 +190,8 @@ def main() -> int:
         print(f"=== {name} ===")
         stop_all_except(name, list(registry))
         compose(name, "up", "-d")
-        time.sleep(args.settle)
+        waited = wait_ready(name, timeout_s=args.settle)
+        print(f"  ready after {waited:.0f}s")
 
         started = time.monotonic()
         run = run_platform(platform, documents, CORPUS, queries, configure,

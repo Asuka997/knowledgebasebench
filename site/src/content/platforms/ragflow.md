@@ -2,7 +2,7 @@
 platformId: ragflow
 name: RAGFlow
 verdict: >-
-  Only permissive licence, and complete ingestion — at four times the memory
+  Complete and accurate, and the only permissive licence — at ten times the memory
 bestForShort: Resale and redistribution
 version: 0.26.4
 title: RAGFlow 0.26.4

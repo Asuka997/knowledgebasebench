@@ -2,8 +2,8 @@
 platformId: anythingllm
 name: AnythingLLM
 verdict: >-
-  Smallest footprint by far, but failed on five of eleven documents
-bestForShort: Small documents, small host
+  Highest retrieval accuracy of anything measured, on a tenth of the memory
+bestForShort: Most workloads on a small host
 version: 1.16.0
 title: AnythingLLM 1.16.0
 description: >-

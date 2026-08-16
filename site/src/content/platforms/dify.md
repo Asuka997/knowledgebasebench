@@ -2,8 +2,8 @@
 platformId: dify
 name: Dify
 verdict: >-
-  Best overall: ingested everything and retrieved the most answers
-bestForShort: Internal documentation search
+  Perfect parsing, but the lowest retrieval accuracy of the five
+bestForShort: Agents and workflows, not search
 version: 1.16.1
 title: Dify 1.16.1
 description: >-

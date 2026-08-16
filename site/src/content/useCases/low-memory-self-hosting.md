@@ -1,62 +1,64 @@
 ---
 title: Which platform runs on a small VPS?
 description: >-
-  AnythingLLM holds 394 MB at peak and runs one container, but it failed to
-  ingest five of eleven documents. FastGPT is the lightest platform that
-  finished most of the corpus, at 3.2 GB.
-testedOn: 2026-08-16
-lastReviewed: 2026-08-16
+  AnythingLLM, without a trade this time. It holds 542 MB in one container and
+  also had the highest retrieval accuracy of anything measured on this corpus.
+testedOn: 2026-08-17
+lastReviewed: 2026-08-17
 rawData: /data/anythingllm-run.json
 recommended: anythingllm
-runnersUp: [openwebui, fastgpt, dify]
+runnersUp: [openwebui, dify, fastgpt]
 criteria:
-  - The host is a small VPS — two to four gigabytes of RAM, shared with other services
-  - Container count matters as much as memory, because each one carries its own supervision and restart cost
-  - The document set is modest; a few hundred files rather than a continuous feed
+  - The host is a small VPS — two to four gigabytes of RAM, likely shared with other services
+  - Container count matters as much as memory, because each one carries supervision and restart cost
+  - Documents are ordinary internal files rather than large filings
 notWhen:
-  - Your corpus contains large HTML documents — AnythingLLM failed on five of eleven, including every SEC filing
-  - The instance will be reachable from a network; AnythingLLM ships with authentication disabled and hands out full-access API keys to unauthenticated callers
-  - You need visibility into how documents were chunked; it exposes no way to list stored chunks
+  - Your documents are megabyte-scale; AnythingLLM embeds each one synchronously during upload and did not finish half of a large-document corpus
+  - You need to audit stored chunks, which it does not expose
+  - The port is reachable before you add authentication in front of it
 ---
 
-## The honest shape of this answer
+## The trade that used to exist here has gone
 
-On pure footprint AnythingLLM wins by a wide margin — 394 MB peak, one
-container, ready in 146 seconds. Nothing else measured comes close. Open WebUI
-is second at 913 MB, also one container.
+On our first corpus this page had to hedge: AnythingLLM won on footprint but
+ingested six documents out of eleven, so choosing it meant accepting an
+incomplete knowledge base. On a corpus of ordinary internal documents it
+ingested all thirty-six and scored highest on retrieval as well.
 
-But footprint is only half the question, and the other half goes against it:
-**AnythingLLM ingested six of eleven documents.** It embeds each document
-synchronously inside the upload call, and on the larger files that call did not
-finish. Its 100% parsing score covers only what it managed to take in, which is
-why the tables here mark it.
+So on this workload it is simply the recommendation, on both dimensions at once.
 
-So the recommendation splits by how large your documents are:
+| Platform | Containers | Peak memory | Ingested | Retrieval |
+|---|---|---|---|---|
+| **AnythingLLM** | **1** | **542 MB** | 36/36 | **83%** |
+| Open WebUI | 1 | 981 MB | 36/36 | 73% |
+| Dify | 15 | 2,620 MB | 36/36 | 68% |
+| FastGPT | 13 | 3,479 MB | 36/36 | 74% |
+| RAGFlow | 5 | 9,960 MB | 36/36 | 73% |
 
-- **Small documents on a small host** — AnythingLLM, comfortably
-- **Mixed or large documents on a small host** — FastGPT at 3.2 GB, the lightest
-  platform that got through most of the corpus, or Dify at 2.6 GB if you can
-  spare the container count
+## The spread is eighteen-fold, and container count does not predict it
 
-## What the memory range actually looks like
+RAGFlow runs five containers and needs 9,960 MB. FastGPT runs thirteen and needs
+3,479 MB. Dify runs fifteen and needs 2,620 MB — the most containers and the
+third-lowest memory.
 
-| Platform | Containers | Peak memory | Documents ingested |
-|---|---|---|---|
-| AnythingLLM | 1 | 394 MB | 6/11 |
-| Open WebUI | 1 | 913 MB | 11/11 |
-| Dify | 15 | 2,573 MB | 11/11 |
-| FastGPT | 13 | 3,227 MB | 8/11 |
-| RAGFlow | 5 | 10,326 MB | 11/11 |
+The reason is what is inside them: RAGFlow bundles Elasticsearch, which holds
+several gigabytes before a document arrives. A requirements page quoting either
+number alone tells you very little about whether a platform fits your host.
 
-The spread is twenty-six-fold, and container count does not predict it. RAGFlow
-runs the fewest containers of the three purpose-built platforms and needs the
-most memory by a factor of four, because it bundles Elasticsearch. A
-requirements page that quotes one of these two numbers without the other is not
-telling you much.
+## Open WebUI is the alternative worth weighing
 
-## Open WebUI deserves a second look here
+981 MB in one container, ready to serve in eighteen seconds — the fastest start
+of anything measured — and 73% retrieval. It costs roughly twice AnythingLLM's
+memory for ten points less accuracy.
 
-At 913 MB and one container it costs roughly twice AnythingLLM, and unlike
-AnythingLLM it ingested the entire corpus and retrieved 62% of the answers. If
-your VPS can spare the extra half-gigabyte, it is the better small-host choice
-on every measure except raw footprint.
+Its weakness is parsing: 46%, by far the lowest observed. That figure is
+approximate, since it exposes no chunk listing and can only under-report, but
+the gap to the others is too wide to be entirely an artefact. If your documents
+carry precise values you need back intact, this is the wrong end of the trade.
+
+## What a small host cannot have
+
+None of the platforms that expose exact chunk visibility — FastGPT, Dify,
+RAGFlow — fit comfortably in under two gigabytes. If auditability of stored
+text is a requirement, a small VPS is not the right host, and that is a real
+constraint rather than a preference.

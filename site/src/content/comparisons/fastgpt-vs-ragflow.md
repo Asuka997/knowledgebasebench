@@ -3,66 +3,77 @@ a: fastgpt
 b: ragflow
 title: FastGPT vs RAGFlow
 description: >-
-  Both deployed on the same host against the same documents with the same
-  embedding model. FastGPT keeps more of what it parses; RAGFlow ingests
-  everything and does it in a quarter of the time.
-testedOn: 2026-08-16
-lastReviewed: 2026-08-16
+  Near-identical accuracy on both dimensions. The decision is memory and
+  licence: RAGFlow needs three times the RAM, and is the only one of the two
+  you may resell.
+testedOn: 2026-08-17
+lastReviewed: 2026-08-17
 rawData: /benchmark/
 verdict: >-
-  FastGPT if the documents matter more than the throughput — it retained 97% of
-  the facts planted in the corpus against RAGFlow's 80%, on a third of the
-  memory. RAGFlow if the corpus is large or messy — it was the only one of the
-  two to ingest every document, and did it in a quarter of the time.
+  FastGPT unless you need to redistribute the deployment. They score within a
+  point of each other on parsing and retrieval, but FastGPT does it on 3.5 GB
+  against RAGFlow's 10 GB and starts in half the time. RAGFlow's Apache 2.0
+  licence is the one thing FastGPT cannot match.
 pickA:
-  - Your documents contain figures, table cells or identifiers that must survive parsing intact — this is the clearest gap between the two
-  - Memory is the binding constraint on your host; FastGPT peaked at 3.2 GB against RAGFlow's 10.3 GB
-  - You want to drive everything from scripts — every step is reachable over HTTP with no browser
+  - Memory is a real constraint — 3,479 MB against 9,960 MB for the same work
+  - "You want a shorter path to a running instance: 239 seconds against 511"
+  - "Retrieval latency matters slightly: 301 ms against 414 ms at the median"
 pickB:
-  - Your corpus includes large or awkward documents; RAGFlow ingested all eleven where FastGPT managed eight
-  - Ingestion time matters — the same corpus took 25 minutes against FastGPT's 93
-  - You may need to redistribute or resell the deployment; RAGFlow is Apache 2.0 and FastGPT's licence forbids offering it as a service
+  - You need to redistribute or resell a hosted deployment; RAGFlow is Apache 2.0 and FastGPT's licence forbids it
+  - You want a model endpoint validated at registration rather than failing later
+  - Fewer containers is worth more to you than less memory — five against thirteen
 ---
 
-## Where the difference actually is
+## On accuracy there is almost nothing in it
 
-The two headline numbers point in opposite directions, and both are real.
+| | FastGPT | RAGFlow |
+|---|---|---|
+| Documents ingested | 36/36 | 36/36 |
+| Parsing fidelity | 100% | 99% |
+| Retrieval accuracy | 74% | 73% |
 
-**FastGPT keeps more of what it reads.** Of the facts planted across the
-corpus — long grouped figures of the kind that live inside tables, high-precision
-decimals, rare compound proper nouns — FastGPT retained 97% in the chunks it
-stored. RAGFlow retained 80%. For a knowledge base whose value depends on a
-number surviving from a filing into an answer, that is the gap that matters.
+One point on parsing, one on retrieval. On a single run with 93 questions, that
+is inside the noise — treat them as equivalent on quality and decide on
+everything else.
 
-**RAGFlow finishes the job.** It ingested all eleven documents; FastGPT ingested
-eight, with three large filings exceeding the per-document time limit. And it
-did the whole corpus in 25 minutes against 93. On a bigger or messier corpus
-that difference compounds.
+## Everything else favours FastGPT, except the licence
 
-Retrieval accuracy came out close — 45% for RAGFlow against 41% for FastGPT —
-but the comparison there is not clean, because FastGPT was answering questions
-about a corpus it had only partly ingested. Read the retrieval figures alongside
-the ingestion column, not on their own.
+| | FastGPT | RAGFlow |
+|---|---|---|
+| Peak memory | **3,479 MB** | 9,960 MB |
+| Ready to serve | **239 s** | 511 s |
+| Retrieval latency (p50) | **301 ms** | 414 ms |
+| Containers | 13 | **5** |
+| Licence | prohibits SaaS | **Apache 2.0** |
 
-## What the latency figures do and do not say
+RAGFlow needs nearly three times the memory for the same result, because it
+bundles Elasticsearch, which holds several gigabytes before a document arrives.
+It also runs the fewest containers of the two, which is a good illustration that
+container count and memory are separate questions.
 
-FastGPT's p50 of 19 seconds is not a property of FastGPT. Its three timed-out
-documents kept embedding in the background after ingestion was abandoned, and
-queries issued into that backlog measured the queue rather than the platform.
-RAGFlow's 452 ms is the more representative figure of the two. The harness now
-waits for the embedding service to fall idle before querying; that fix landed
-after this run and the figure will be re-measured.
+## The licence is the one thing that overrides the rest
 
-Saying so costs FastGPT nothing here and keeps the rest of the table worth
-trusting.
+FastGPT's licence permits commercial use but prohibits offering the software as
+a service. RAGFlow is Apache 2.0 with no restriction of that kind.
 
-## The cost of running them
+If you are building something you will host for customers, that single line
+outweighs the memory, the start-up time and the latency together. If you are
+running it for your own organisation, it costs you nothing and FastGPT is the
+cheaper deployment.
 
-Five containers against thirteen — and the platform with fewer containers is
-the one that needs three times the memory. RAGFlow bundles Elasticsearch, which
-alone holds over four gigabytes before a single document arrives. FastGPT
-spreads more services across less memory, including two Postgres instances, a
-MongoDB, a Redis and an object store.
+## Rough edges on each
 
-Container count and memory are not the same question, and a requirements page
-that quotes one of them tells you very little.
+**RAGFlow** answers HTTP 200 with a small non-zero status code in the body when
+a call fails, so a client trusting the transport status reads a rejection as a
+success. Uploading a document does not start parsing — that is a separate call,
+without which the document sits at zero chunks indefinitely. Its login password
+must be RSA-encrypted with a key hard-coded in the web frontend, which is not
+documented for API clients. It also takes long enough to accept connections that
+our own harness initially recorded a failure that was ours, not RAGFlow's.
+
+**FastGPT** ships a compose file with two required values left empty, and the
+app refuses to start until both are filled in — with an error that names the
+variable but not the file, in a comment written in Chinese even in the
+repository's `global` directory. Model setup spans a bundled gateway and
+FastGPT's own catalogue, and its activation endpoint reports success on a
+partial update without persisting it.

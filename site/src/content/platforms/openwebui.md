@@ -2,7 +2,7 @@
 platformId: openwebui
 name: Open WebUI
 verdict: >-
-  Lightest platform that ingested everything, with thin knowledge controls
+  Fast and light, but the weakest parsing observed by a wide margin
 bestForShort: Chat first, retrieval second
 version: 0.11.0
 title: Open WebUI 0.11.0

@@ -105,13 +105,26 @@ def download(url: str, dest: Path, timeout_s: float = 120.0) -> int:
 # ---------- probe extraction ----------
 
 # Markers must be things a parser can plausibly lose and a search can find
-# exactly. Long decimal figures, formula fragments and rare capitalised terms
-# all qualify; short or common tokens do not, because a match would prove
-# nothing.
+# exactly, so every pattern here is anchored on something a person would also
+# recognise as a fact rather than as formatting.
+#
+# The set deliberately spans two document shapes. Financial and scientific
+# documents carry long grouped figures and precise decimals; the small technical
+# and policy documents that make up most of a real internal knowledge base carry
+# almost none of those, and would otherwise be dropped for want of a checkable
+# fact. Version strings, spec identifiers, configuration keys and dates are what
+# people actually look up in those, which makes them the right thing to test.
 _MONEY = re.compile(r"\b\d{1,3}(?:,\d{3}){2,}(?:\.\d+)?\b")
 _PRECISE_DECIMAL = re.compile(r"\b\d+\.\d{3,}\b")
 _LATEX = re.compile(r"\\(?:frac|sum|int|alpha|beta|sigma|theta|lambda)\b")
 _RARE_CAPS = re.compile(r"\b[A-Z][a-z]+(?:-[A-Z0-9][a-z0-9]*){1,}\b")
+
+_VERSION = re.compile(r"\bv?\d+\.\d+\.\d+(?:-[a-z0-9.]+)?\b")
+_SPEC_ID = re.compile(r"\b(?:RFC\s?\d{3,5}|CVE-\d{4}-\d{4,7}|"
+                      r"SP\s?800-\d{1,3}[A-Za-z]?(?:r\d)?|ISO\s?\d{4,5})\b")
+_ISO_DATE = re.compile(r"\b20\d{2}-[01]\d-[0-3]\d\b")
+_CONFIG_KEY = re.compile(r"`([a-zA-Z][a-zA-Z0-9_.:-]{7,48})`")
+_QUANTITY = re.compile(r"\b\d{2,5}(?:Mi|Gi|MiB|GiB|ms|KB|MB)\b")
 
 
 def extract_markers(text: str, doc_type: str, limit: int = 6) -> tuple[ProbeMarker, ...]:
@@ -125,7 +138,7 @@ def extract_markers(text: str, doc_type: str, limit: int = 6) -> tuple[ProbeMark
 
     def add(kind: str, needle: str, note: str) -> None:
         candidate = needle.strip()
-        if len(candidate) < 6 or candidate in seen:
+        if len(candidate) < 5 or candidate in seen:
             return
         # A marker that appears many times proves nothing about a specific
         # region of the document surviving.
@@ -141,10 +154,79 @@ def extract_markers(text: str, doc_type: str, limit: int = 6) -> tuple[ProbeMark
     if _LATEX.search(text):
         for match in re.findall(r"\$[^$\n]{8,60}\$", text)[:3]:
             add("formula", match, "inline mathematics")
+
+    for match in _SPEC_ID.findall(text):
+        add("identifier", match, "specification or advisory identifier")
+    for match in _VERSION.findall(text):
+        add("identifier", match, "version string")
+    for match in _CONFIG_KEY.findall(text):
+        add("code_token", match, "configuration key or symbol in code formatting")
+    for match in _QUANTITY.findall(text):
+        add("table_cell", match, "quantity with a unit, typically a setting")
+    for match in _ISO_DATE.findall(text):
+        add("body_text", match, "explicit date")
     for match in _RARE_CAPS.findall(text):
         add("body_text", match, "rare compound proper noun")
 
+    # Prose carries none of the patterns above, and a policy or process page is
+    # most of what an internal knowledge base holds. A distinctive phrase is the
+    # right probe for it: if the phrase survives, that passage survived, which is
+    # exactly what the parsing measurement is asking.
+    if len(markers) < limit:
+        for phrase in _distinctive_phrases(text):
+            add("passage", phrase, "distinctive phrase from running prose")
+            if len(markers) >= limit:
+                break
+
     return tuple(markers[:limit])
+
+
+# Common words carry no distinguishing power, so a phrase made only of them
+# would match loosely and prove nothing.
+_COMMON = frozenset("""
+the a an and or but if then than that this these those of to in on at for with
+from by as is are was were be been being it its it's you your we our they their
+he she his her not no can will would should could may might must have has had do
+does did which who whom what when where why how all any both each few more most
+other some such only own same so too very just about into over after before
+""".split())
+
+_SENTENCE = re.compile(r"[^.!?\n]{40,240}[.!?]")
+_WORD = re.compile(r"[A-Za-z][A-Za-z'-]+")
+
+
+def _distinctive_phrases(text: str, want: int = 8) -> list[str]:
+    """Pull phrases that occur exactly once and are specific enough to matter.
+
+    Taken from the middle of sentences rather than the start, because opening
+    words are often boilerplate shared across a document set, and a phrase that
+    also appears in a sibling document would not tell us anything about this one.
+    """
+    found: list[str] = []
+
+    for sentence in _SENTENCE.findall(text):
+        cleaned = re.sub(r"\s+", " ", sentence).strip()
+        # Skip anything that is really markup, a link or a code fragment.
+        if any(ch in cleaned for ch in "|<>{}[]`") or "http" in cleaned:
+            continue
+
+        words = _WORD.findall(cleaned)
+        if len(words) < 10:
+            continue
+
+        window = words[2:9]
+        if sum(1 for w in window if w.lower() not in _COMMON) < 4:
+            continue
+
+        phrase = " ".join(window)
+        if len(phrase) < 25 or text.count(phrase) != 1:
+            continue
+
+        found.append(phrase)
+        if len(found) >= want:
+            break
+
+    return found
 
 
 def build_document(doc_id: str, filename: str, source_url: str, doc_type: str,

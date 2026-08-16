@@ -3,86 +3,94 @@ a: fastgpt
 b: dify
 title: FastGPT vs Dify
 description: >-
-  Both deployed on the same host against the same documents with the same
-  embedding model. FastGPT preserves figures better; Dify finds them better,
-  ingests everything, and does it eight times faster.
-testedOn: 2026-08-16
-lastReviewed: 2026-08-16
+  Both retained every planted fact and ingested the whole corpus. FastGPT
+  retrieved six points more; Dify starts six times faster and holds less
+  memory.
+testedOn: 2026-08-17
+lastReviewed: 2026-08-17
 rawData: /benchmark/
 verdict: >-
-  Dify for most workloads — it ingested every document, retrieved 66% of the
-  answers against FastGPT's 41%, and finished the corpus in 11 minutes against
-  93. FastGPT when exact figures matter more than recall: it retained 97% of
-  the planted facts against Dify's 82%, the largest fidelity gap we measured.
+  FastGPT if the knowledge base is the point — it retrieved 74% against Dify's
+  68%, the lowest of the five platforms measured. Dify if it is one feature of
+  a larger agent and workflow product, where its faster start, lower memory and
+  broader orchestration matter more than six points of recall.
 pickA:
-  - Your documents are contracts, statements or specifications where a figure must survive byte-for-byte
-  - You want everything scriptable with no external dependency — Dify cannot reach a model at all without access to its plugin marketplace
-  - You would rather run more containers on less memory than fewer containers on more
+  - Retrieval accuracy is what you are buying; six points separates them and Dify came last of five
+  - You cannot depend on outbound internet — Dify ships with no model providers and installs them from a marketplace
+  - You want fewer moving parts in the model path; Dify routes models through a plugin system with its own cache
 pickB:
-  - Your corpus contains large documents; FastGPT dropped three of four SEC filings on a twenty-minute limit and Dify ingested all of them
-  - Retrieval accuracy is the thing you are buying — this is a 25-point gap, the widest on the board
-  - Ingestion has to keep up unattended; 11 minutes against 93 on identical input
+  - You are building agents and workflows, with search as a supporting feature
+  - "Start-up time matters: 39 seconds against 239"
+  - "Memory is tight: 2.6 GB against 3.5 GB, despite Dify running two more containers"
 ---
 
-## The trade in one sentence
+## They are identical where it is easiest to differ
 
-FastGPT keeps more of what it reads. Dify finds more of what it keeps.
+Both ingested all thirty-six documents. Both retained 100% of the 180 facts
+planted across the corpus. Both expose their stored chunks, so both figures are
+exact rather than approximated.
 
-## Where the gap comes from
+That leaves two dimensions that actually separate them.
 
-Both were given the same eleven documents, the same embedding model and the same
-host. Dify stored 1,149 chunks. FastGPT stored 340.
+## Retrieval: FastGPT by six points
 
-That single difference explains most of the table. Finer chunks put an answer in
-a smaller, more specific passage, and a smaller passage ranks better against a
-specific question. Coarser chunks keep more context intact — which is why
-FastGPT's planted figures survived better — but bury the answer in a block that
-retrieval never surfaces.
+74% against 68%. Dify came last of the five platforms measured on this corpus,
+which is worth stating plainly because it led our previous run.
 
-So the two headline numbers are not in tension, they are the same decision seen
-from two sides:
+The chunk counts do not explain it this time. Dify stored 4,263 chunks against
+FastGPT's 1,198 — more than three times as many — and retrieved less. On our
+earlier corpus of large documents that relationship ran the other way and we
+reported it as a finding; it did not survive this run, and we have
+<a href="/">retracted it</a>. Finer chunking helps when a document is large
+enough to bury an answer inside one chunk, and stops helping when documents are
+the size of an ordinary wiki page.
 
-- **FastGPT 97% parsing / 41% retrieval** — the fact is in the knowledge base,
-  intact, and hard to find
-- **Dify 82% parsing / 66% retrieval** — the fact is easier to find, and
-  slightly more likely to have been damaged on the way in
-
-## Ingestion is where it stops being a trade
-
-On the rest of the run there is no trade, and Dify simply wins:
+## Operations: Dify
 
 | | FastGPT | Dify |
 |---|---|---|
-| Documents ingested | 8 of 11 | 11 of 11 |
-| Corpus ingestion time | 93 min | 11 min |
-| Time to first served request | 239 s | 39 s |
-| Peak memory | 3,227 MB | 2,573 MB |
+| Ready to serve | 239 s | **39 s** |
+| Peak memory | 3,479 MB | **2,620 MB** |
 | Containers | 13 | 15 |
+| Corpus ingestion | 24 min | **21 min** |
 
-The three documents FastGPT failed were all large SEC filings, and they failed
-on a time limit rather than an error — it was still working, just not fast
-enough. On a corpus of ordinary documents that difference may never appear. On
-a corpus with a few large ones it appears immediately.
+Dify is quicker to start and lighter to run while operating two more containers.
+If you are creating and destroying instances, six times faster to first request
+is a real difference.
 
 ## What Dify costs you that FastGPT does not
 
-Dify ships with **no model providers at all**. Every one is a plugin installed
-from an external marketplace, so a self-hosted Dify with no outbound internet
-cannot reach a model of any kind. FastGPT has no such dependency.
+**No model providers at all.** Every one is a plugin fetched from an external
+marketplace, so a Dify with no outbound internet cannot reach a model of any
+kind. FastGPT has no such dependency.
 
-There is a sharper edge on that: installing a provider plugin does not
-invalidate Dify's cached provider list. The install task reports success, both
-database tables carry the records, the plugin daemon returns the model
-declarations — and the console keeps returning an empty list until the cache is
-dropped. Our harness had to clear the platform's cache directly to get past it,
-because no API does.
+**A cache that hides a successful install.** Installing a provider plugin does
+not invalidate Dify's cached provider list: the install task reports success,
+the database carries the records, the plugin daemon returns the model
+declarations, and the console keeps returning an empty list. Automating Dify
+means knowing to clear that cache, because no API does it.
 
-If you are automating Dify, budget for that. If you are running it by hand once,
-you will probably never notice.
+**State that survives a reset.** `docker compose down --volumes` does not reset
+Dify — its data lives in host-mounted directories that named-volume removal
+leaves alone. A re-run silently inherits the previous database unless you delete
+those directories yourself.
 
-## Both licences restrict resale
+## What FastGPT costs you that Dify does not
 
-Neither is permissive. FastGPT's licence allows commercial use but prohibits
-offering the software as a service; Dify's adds conditions on top of Apache 2.0.
-If you need to resell a hosted deployment, neither of these is your answer —
-RAGFlow is Apache 2.0 with no such restriction.
+**A slower start and more memory**, as above.
+
+**A two-system model setup.** Models are configured on a bundled gateway with
+its own token and its own Postgres instance, then activated separately in
+FastGPT's own catalogue. Doing one without the other fails at knowledge-base
+creation with an error that mentions neither.
+
+**An endpoint that lies about success.** FastGPT's model-activation call returns
+success on a partial update without persisting it. Any client that trusts the
+response silently misconfigures the instance; ours verifies final state instead.
+
+## Licences: neither lets you resell
+
+FastGPT's licence permits commercial use but prohibits offering the software as
+a service. Dify's adds conditions on top of Apache 2.0. If you need to host
+either for customers, look at <a href="/platforms/ragflow/">RAGFlow</a>, which
+is Apache 2.0 with no such restriction.

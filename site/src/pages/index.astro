@@ -110,10 +110,12 @@ const schema = {
     <h2>The ranking in one line</h2>
     <p>
       <strong>{ranked[0]?.name}</strong> scores highest — {ranked[0]?.verdict
-        ?.charAt(0).toLowerCase()}{ranked[0]?.verdict?.slice(1)}. But the
-      composite covers only what this run measured, and no platform won every
-      dimension: <a href="/use-cases/">which one is right depends on the job</a>,
-      and four different platforms win one.
+        ?.charAt(0).toLowerCase()}{ranked[0]?.verdict?.slice(1)}. Every platform
+      ingested the whole corpus this time, so the ranking turns on retrieval
+      accuracy and what each one costs to run.
+      <a href="/use-cases/">Which is right still depends on the job</a> — and
+      more than that, it depends on your documents: we ran this twice on
+      different corpora and the order inverted.
     </p>
   </div>
 
@@ -247,38 +249,58 @@ const schema = {
     </div>
   </div>
 
-  <h2>The finding that inverts the ranking</h2>
+  <h2>The finding that matters most: your documents decide the answer</h2>
   <p>
-    The platform that preserved the most facts retrieved the fewest of them.
-    FastGPT kept 97% of the figures planted in the corpus and answered 41% of
-    the questions. The explanation is chunk size, and it lines up almost
-    exactly:
+    We ran this benchmark twice on the same platforms, the same host and the
+    same embedding model, changing only the corpus. The first run used large
+    documents — SEC filings of one to eleven megabytes. The second used the
+    shape a real internal knowledge base has: thirty-six documents with a median
+    size of fifteen kilobytes.
+  </p>
+  <p>
+    The ranking did not shift. It inverted.
   </p>
   <div class="scroll">
     <table>
       <thead>
-        <tr><th>Platform</th><th>Chunks stored</th><th>Retrieval accuracy</th></tr>
+        <tr>
+          <th>Platform</th>
+          <th>Large documents: ingested</th>
+          <th>Large: retrieval</th>
+          <th>Small documents: ingested</th>
+          <th>Small: retrieval</th>
+        </tr>
       </thead>
       <tbody>
-        {[...ranked]
-          .filter((p) => p.chunks_total)
-          .sort((a, b) => b.chunks_total - a.chunks_total)
-          .map((p) => (
-            <tr>
-              <td>{p.platform}</td>
-              <td class="num">{num(p.chunks_total)}</td>
-              <td class="num">{pct(p.retrieval_rate)}</td>
-            </tr>
-          ))}
+        <tr><td>AnythingLLM</td><td class="num">6/11</td><td class="num">41%</td><td class="num">36/36</td><td class="num">83%</td></tr>
+        <tr><td>FastGPT</td><td class="num">8/11</td><td class="num">41%</td><td class="num">36/36</td><td class="num">74%</td></tr>
+        <tr><td>RAGFlow</td><td class="num">11/11</td><td class="num">45%</td><td class="num">36/36</td><td class="num">73%</td></tr>
+        <tr><td>Open WebUI</td><td class="num">11/11</td><td class="num">62%</td><td class="num">36/36</td><td class="num">73%</td></tr>
+        <tr><td>Dify</td><td class="num">11/11</td><td class="num">66%</td><td class="num">36/36</td><td class="num">68%</td></tr>
       </tbody>
     </table>
   </div>
   <p>
-    Given identical documents, Dify stored more than three times as many pieces
-    as FastGPT. Smaller passages rank better against specific questions; larger
-    ones keep more context intact but bury the answer where retrieval never
-    surfaces it. <strong>Preserving a fact and being able to find it again are
-    different properties</strong>, and most comparisons measure neither.
+    Dify led the first run and comes last on retrieval in this one. AnythingLLM
+    could not finish half the first corpus and tops this one. Nothing about the
+    software changed between the two runs — only the documents.
+  </p>
+  <p>
+    <strong>So treat any single benchmark number, including ours, as
+    conditional.</strong> If your documents look like large filings, the first
+    column is the relevant one and this page's ranking is misleading for you.
+    We publish the corpus, both manifests and the harness precisely so you can
+    check which case you are in — or re-run it on your own documents, which is
+    the only comparison that fully answers the question.
+  </p>
+  <p>
+    A claim from our first run has not survived this one, and is worth
+    retracting explicitly: we reported that finer chunking predicted better
+    retrieval, because the two lined up almost perfectly across five platforms.
+    On this corpus they do not line up at all — the platform storing the most
+    chunks and the one storing the fewest both scored 73%. That relationship
+    held for documents large enough to bury an answer inside one chunk, and does
+    not generalise beyond them.
   </p>
 
   <h2>How this was measured</h2>

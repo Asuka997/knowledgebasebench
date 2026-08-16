@@ -90,17 +90,33 @@ import summary from '../data/summary.json';
 
   <h2>The corpus</h2>
   <p>
-    {summary.corpus.documents} public documents — arXiv papers, SEC filings and
-    US tax forms — each listed with its source URL. Nothing was written for the
-    test: synthetic documents are too uniform to separate one parser from
-    another, and a reader cannot verify them.
+    {summary.corpus.documents} public documents with a median size of about
+    fifteen kilobytes: product and configuration documentation, security and
+    process pages, protocol specifications and tax forms. Every source URL is
+    listed in <a href="/data/manifest.json">the manifest</a>.
   </p>
   <p>
-    Documents above {summary.corpus.size_cap_kb} KB were excluded. Those were
-    large SEC HTML filings whose bulk is markup rather than content; a single
-    11 MB filing produces more chunks than forty other documents combined, and
-    leaving them in would have made the benchmark a measurement of four
-    outliers. The uncapped manifest is published alongside the capped one.
+    That shape is a deliberate correction. An earlier corpus built from SEC
+    filings was dominated by four documents that produced more chunks than forty
+    others combined, so it measured how each platform copes with outliers rather
+    than with the workload anyone has. A second attempt using documentation
+    pages fetched as HTML failed the same way for a different reason: a rendered
+    page is two megabytes of navigation and scripting around thirty kilobytes of
+    content. Documentation is therefore taken as the markdown it is written in.
+  </p>
+  <p>
+    Both runs are published. The corpus change reversed the ranking, which is
+    itself the most useful thing this benchmark has produced, and the
+    <a href="/">front page</a> shows the two side by side rather than quietly
+    replacing one with the other.
+  </p>
+  <p>
+    Nothing is written for the test: synthetic documents are too uniform to
+    separate one parser from another, and a reader cannot verify them. Each
+    document carries probe markers — strings verified to occur exactly once in
+    it, ranging from version numbers and configuration keys to distinctive
+    phrases from running prose. A document yielding no unambiguous marker is
+    dropped rather than scored on guesswork.
   </p>
 
   <h2>What this cannot tell you</h2>

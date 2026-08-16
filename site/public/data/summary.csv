@@ -1,7 +1,7 @@
 platform,version,measured,corpus_coverage,partial_corpus,note,seconds_to_ready,containers,idle_mem_mb,peak_mem_mb,documents_ingested,median_ingest_s,chunks_total,parsing_rate,parsing_exact,retrieval_rate,queries,latency_p50_ms,latency_p95_ms
-fastgpt,4.15.8,True,0.727,True,,239,13,1691.5,3227.0,8/11,45.3,340,0.9737,True,0.4138,29,19312.2,23253.5
-dify,1.16.1,True,1.0,False,,39,15,1948.1,2572.7,11/11,30.2,1149,0.8214,True,0.6552,29,303.4,359.9
-ragflow,0.26.4,True,1.0,False,,511,5,8517.3,10326.0,11/11,85.9,393,0.8036,True,0.4483,29,451.6,553.0
-anythingllm,1.16.0,True,0.545,True,,146,1,258.1,394.2,6/11,29.9,74,1.0,False,0.4138,29,45827.2,53454.3
-openwebui,0.11.0,True,1.0,False,,18,1,664.3,912.9,11/11,54.4,1281,0.6071,False,0.6207,29,282.8,309.4
+fastgpt,4.15.8,True,1.0,False,,239,13,1691.5,3478.8,36/36,30.2,1198,1.0,True,0.7419,93,301.9,348.2
+dify,1.16.1,True,1.0,False,,39,15,1948.1,2619.7,36/36,20.1,4263,1.0,True,0.6774,93,298.6,331.5
+ragflow,0.26.4,True,1.0,False,,511,5,8517.3,9959.6,36/36,20.2,477,0.9889,True,0.7312,93,414.7,464.4
+anythingllm,1.16.0,True,1.0,False,,146,1,258.1,542.2,36/36,16.7,1900,0.9833,False,0.828,93,274.3,307.2
+openwebui,0.11.0,True,1.0,False,,18,1,664.3,980.7,36/36,25.1,5060,0.4611,False,0.7312,93,271.7,305.8
 flowise,3.0.6,False,,False,"the open-source build exposes no way to obtain an API credential without using the browser UI: the document-store routes require an API key, the key-listing route requires one already, basic auth is rejected by the API routes, and the basic-auth endpoint returns success without a session the API accepts",10,1,347.1,,,,,,True,,,0.0,0.0

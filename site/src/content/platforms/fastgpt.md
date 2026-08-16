@@ -2,8 +2,8 @@
 platformId: fastgpt
 name: FastGPT
 verdict: >-
-  Best fidelity: kept 97% of exact figures, but slowest and dropped large files
-bestForShort: Contracts and statements
+  Perfect parsing fidelity and strong retrieval, at a moderate memory cost
+bestForShort: Documents where exactness matters
 version: 4.15.8
 title: FastGPT 4.15.8
 description: >-
