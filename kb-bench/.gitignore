@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+
+# Corpus documents are excluded because they are large and re-fetchable: the
+# manifest pins every source URL, and `build_corpus.py --from-manifest`
+# reconstructs exactly the same corpus. The manifest itself is committed.
+corpus/*.pdf
+corpus/*.html
+
+# Results are deliberately NOT ignored. The raw per-document and per-query rows
+# are the evidence behind every published figure, and a benchmark that keeps
+# them to itself is asking to be taken on trust.
+
+.env
+.env.secret
+*.pem
+*.key
+
+node_modules/
+dist/
+.astro/

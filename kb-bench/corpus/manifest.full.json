@@ -1,0 +1,1660 @@
+{
+  "documents": [
+    {
+      "doc_id": "arxiv-2608.13384v1",
+      "filename": "arxiv-2608.13384v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.13384v1",
+      "doc_type": "paper_pdf",
+      "bytes": 3646530,
+      "extracted_chars": 87930,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "2503.17407",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2603.11798",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2404.00610",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2305.15294",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2404.16130",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2510.23341",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.13237v1",
+      "filename": "arxiv-2608.13237v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.13237v1",
+      "doc_type": "paper_pdf",
+      "bytes": 221662,
+      "extracted_chars": 40805,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "0.1205",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.5285",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.03983",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.00571",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.07228",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.36375",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.13200v1",
+      "filename": "arxiv-2608.13200v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.13200v1",
+      "doc_type": "paper_pdf",
+      "bytes": 732893,
+      "extracted_chars": 124360,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "2405.14782",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2107.03374",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "1803.05457",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2110.14168",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2102.07662",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2003.07820",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.13010v1",
+      "filename": "arxiv-2608.13010v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.13010v1",
+      "doc_type": "paper_pdf",
+      "bytes": 930540,
+      "extracted_chars": 152510,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "0.0178",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.0081",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.0082",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "1024.072",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "7.9667",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "262.107",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.13006v1",
+      "filename": "arxiv-2608.13006v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.13006v1",
+      "doc_type": "paper_pdf",
+      "bytes": 832576,
+      "extracted_chars": 152310,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "2606.19348",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2404.16130",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2402.09906",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2602.01965",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2405.17428",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "10.1162",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.13004v1",
+      "filename": "arxiv-2608.13004v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.13004v1",
+      "doc_type": "paper_pdf",
+      "bytes": 203649,
+      "extracted_chars": 62167,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "0.59634",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.60925",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.60247",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.60727",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.66393",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.68064",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.12987v1",
+      "filename": "arxiv-2608.12987v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.12987v1",
+      "doc_type": "paper_pdf",
+      "bytes": 5626279,
+      "extracted_chars": 157632,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "2407.12580",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2504.13172",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "3767695.3769474",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "1807.03748",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2409.12191",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "3626772.3657797",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.12986v1",
+      "filename": "arxiv-2608.12986v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.12986v1",
+      "doc_type": "paper_pdf",
+      "bytes": 1026858,
+      "extracted_chars": 64669,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "0.014921",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.829582",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.819961",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.844825",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.295331",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.836725",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.12975v1",
+      "filename": "arxiv-2608.12975v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.12975v1",
+      "doc_type": "paper_pdf",
+      "bytes": 1282407,
+      "extracted_chars": 105932,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "1,061,109",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "56.8163",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "79.3377",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "57.1112",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "80.1324",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "57.2038",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.12845v1",
+      "filename": "arxiv-2608.12845v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.12845v1",
+      "doc_type": "paper_pdf",
+      "bytes": 1648758,
+      "extracted_chars": 68500,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "0.2673",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.2972",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.2365",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.2462",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.7310",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.0591",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.12820v1",
+      "filename": "arxiv-2608.12820v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.12820v1",
+      "doc_type": "paper_pdf",
+      "bytes": 445911,
+      "extracted_chars": 36807,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "2005.11401",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2312.10997",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2510.00908",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2109.02789",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2007.01852",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "1911.02116",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.12812v1",
+      "filename": "arxiv-2608.12812v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.12812v1",
+      "doc_type": "paper_pdf",
+      "bytes": 1767669,
+      "extracted_chars": 30660,
+      "markers": [
+        {
+          "kind": "body_text",
+          "needle": "Inverted-File",
+          "note": "rare compound proper noun"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.12779v1",
+      "filename": "arxiv-2608.12779v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.12779v1",
+      "doc_type": "paper_pdf",
+      "bytes": 1182074,
+      "extracted_chars": 108277,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "1.2734",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "1.2348",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2.9407",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2.9864",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "1.2022",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "1.2148",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.12778v1",
+      "filename": "arxiv-2608.12778v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.12778v1",
+      "doc_type": "paper_pdf",
+      "bytes": 938154,
+      "extracted_chars": 88539,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "0.0000",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2607.17092",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2112.01160",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2508.05093",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2603.01825",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "body_text",
+          "needle": "Short-Video",
+          "note": "rare compound proper noun"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.12741v1",
+      "filename": "arxiv-2608.12741v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.12741v1",
+      "doc_type": "paper_pdf",
+      "bytes": 4042274,
+      "extracted_chars": 88548,
+      "markers": [
+        {
+          "kind": "body_text",
+          "needle": "Task-Level",
+          "note": "rare compound proper noun"
+        },
+        {
+          "kind": "body_text",
+          "needle": "Multi-Source",
+          "note": "rare compound proper noun"
+        },
+        {
+          "kind": "body_text",
+          "needle": "Vice-President",
+          "note": "rare compound proper noun"
+        },
+        {
+          "kind": "body_text",
+          "needle": "Human-Centered",
+          "note": "rare compound proper noun"
+        },
+        {
+          "kind": "body_text",
+          "needle": "Task-Specific",
+          "note": "rare compound proper noun"
+        },
+        {
+          "kind": "body_text",
+          "needle": "Model-Agnostic",
+          "note": "rare compound proper noun"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.12570v1",
+      "filename": "arxiv-2608.12570v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.12570v1",
+      "doc_type": "paper_pdf",
+      "bytes": 689769,
+      "extracted_chars": 46849,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "0.4640",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2405.07314",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "3627673.3679569",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "1801.02294",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "3219819.3219826",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "1308.3432",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.12569v1",
+      "filename": "arxiv-2608.12569v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.12569v1",
+      "doc_type": "paper_pdf",
+      "bytes": 767755,
+      "extracted_chars": 117069,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "2503.07891",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2305.05176",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2511.13885",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2605.05726",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2210.07316",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "1901.04085",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.12532v1",
+      "filename": "arxiv-2608.12532v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.12532v1",
+      "doc_type": "paper_pdf",
+      "bytes": 15063223,
+      "extracted_chars": 148657,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "0.2831",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.4593",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.3006",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.5055",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.3414",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.3205",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.12184v1",
+      "filename": "arxiv-2608.12184v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.12184v1",
+      "doc_type": "paper_pdf",
+      "bytes": 2613743,
+      "extracted_chars": 81258,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "0.0735",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.0308",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.1446",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.0914",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.0327",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.0033",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.12138v1",
+      "filename": "arxiv-2608.12138v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.12138v1",
+      "doc_type": "paper_pdf",
+      "bytes": 135533,
+      "extracted_chars": 14878,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "10.64898",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "30.26351194",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2505.08775",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "10.3390",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2510.15782",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "10.2196",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.12049v1",
+      "filename": "arxiv-2608.12049v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.12049v1",
+      "doc_type": "paper_pdf",
+      "bytes": 976315,
+      "extracted_chars": 111586,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "2402.00782",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2112.09118",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2010.01195",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2404.11999",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2006.15498",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "1506.02438",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.11980v1",
+      "filename": "arxiv-2608.11980v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.11980v1",
+      "doc_type": "paper_pdf",
+      "bytes": 1237838,
+      "extracted_chars": 117084,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "0.0645",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.0793",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.0790",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.0684",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.0872",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.0932",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.11973v2",
+      "filename": "arxiv-2608.11973v2.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.11973v2",
+      "doc_type": "paper_pdf",
+      "bytes": 626154,
+      "extracted_chars": 39377,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "2401.04055",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2402.09906",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2507.15245",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2004.07180",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2505.21815",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "body_text",
+          "needle": "Gemini-2",
+          "note": "rare compound proper noun"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.12428v1",
+      "filename": "arxiv-2608.12428v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.12428v1",
+      "doc_type": "paper_pdf",
+      "bytes": 2991930,
+      "extracted_chars": 91263,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "2604.23878",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2504.19413",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2605.29640",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2602.03036",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2502.14802",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2601.02163",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.11922v1",
+      "filename": "arxiv-2608.11922v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.11922v1",
+      "doc_type": "paper_pdf",
+      "bytes": 670278,
+      "extracted_chars": 136997,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "0.4707",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.5954",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.7215",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.3877",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.4877",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.6033",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "sec-apple-10q-0",
+      "filename": "sec-apple-10q-0.html",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm",
+      "doc_type": "financial_html",
+      "bytes": 1018210,
+      "extracted_chars": 1018210,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "14,594,180,000",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "50,400,000",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "14,608,963",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "14,773,260",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "232.405",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "17.613",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "sec-apple-10q-1",
+      "filename": "sec-apple-10q-1.html",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/aapl-20260328.htm",
+      "doc_type": "financial_html",
+      "bytes": 999810,
+      "extracted_chars": 999810,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "14,687,356,000",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "50,400,000",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "14,667,688",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "14,773,260",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "232.405",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "17.613",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "sec-microsoft-10k-0",
+      "filename": "sec-microsoft-10k-0.html",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "doc_type": "financial_html",
+      "bytes": 8585501,
+      "extracted_chars": 8585501,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "7,425,545,491",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "17.5639",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "45.009",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "13.883",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "38.668",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.00000625",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "sec-microsoft-10q-1",
+      "filename": "sec-microsoft-10q-1.html",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526191507/msft-20260331.htm",
+      "doc_type": "financial_html",
+      "bytes": 7731948,
+      "extracted_chars": 7731948,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "7,428,434,704",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "38.0133",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "232.405",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "18.004",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "33.974",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "51.739",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "sec-amazon-10q-0",
+      "filename": "sec-amazon-10q-0.html",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000026/amzn-20260630.htm",
+      "doc_type": "financial_html",
+      "bytes": 1591422,
+      "extracted_chars": 1591422,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "10,786,313,572",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "11,080,209",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "10,649,924",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "94.005",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "20.517",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "48.044",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "sec-amazon-10q-1",
+      "filename": "sec-amazon-10q-1.html",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000014/amzn-20260331.htm",
+      "doc_type": "financial_html",
+      "bytes": 1241244,
+      "extracted_chars": 1241244,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "10,757,109,436",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "7,177,798",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "47.509",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "47.510",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "39.309",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "18.812",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "sec-alphabet-10q-0",
+      "filename": "sec-alphabet-10q-0.html",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000071/goog-20260630.htm",
+      "doc_type": "financial_html",
+      "bytes": 2464133,
+      "extracted_chars": 2464133,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "37.350",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "21.999",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "37.351",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "232.405",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "41.798",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "37.992",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "sec-alphabet-10q-1",
+      "filename": "sec-alphabet-10q-1.html",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000048/goog-20260331.htm",
+      "doc_type": "financial_html",
+      "bytes": 1714713,
+      "extracted_chars": 1714713,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "37.350",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "21.999",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "37.351",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "232.405",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "41.798",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "37.992",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "sec-jnj-10q-0",
+      "filename": "sec-jnj-10q-0.html",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000153/jnj-20260628.htm",
+      "doc_type": "financial_html",
+      "bytes": 2746633,
+      "extracted_chars": 2746633,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "2,409,898,597",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "4,320,000,000",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "3,119,843,000",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "711,615,000",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "711,904,000",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "9,439,906",
+          "note": "long grouped figure, typically inside a table"
+        }
+      ]
+    },
+    {
+      "doc_id": "sec-jnj-10q-1",
+      "filename": "sec-jnj-10q-1.html",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000087/jnj-20260329.htm",
+      "doc_type": "financial_html",
+      "bytes": 1932046,
+      "extracted_chars": 1932046,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "2,407,216,971",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "4,320,000,000",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "3,119,843,000",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "713,258,000",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "711,904,000",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "9,539,218",
+          "note": "long grouped figure, typically inside a table"
+        }
+      ]
+    },
+    {
+      "doc_id": "sec-jpmorgan-10q-0",
+      "filename": "sec-jpmorgan-10q-0.html",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026054343/jpm-20260630.htm",
+      "doc_type": "financial_html",
+      "bytes": 11513874,
+      "extracted_chars": 11513874,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "2,658,186,195",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "1,069,335",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "1,503,520",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "1,435,246",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "4,900,475",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "4,560,205",
+          "note": "long grouped figure, typically inside a table"
+        }
+      ]
+    },
+    {
+      "doc_id": "sec-jpmorgan-10q-1",
+      "filename": "sec-jpmorgan-10q-1.html",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026029344/jpm-20260331.htm",
+      "doc_type": "financial_html",
+      "bytes": 9164610,
+      "extracted_chars": 9164610,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "2,679,511,418",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "1,435,246",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "1,411,992",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "1,355,695",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "4,560,205",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "4,552,482",
+          "note": "long grouped figure, typically inside a table"
+        }
+      ]
+    },
+    {
+      "doc_id": "sec-walmart-10q-0",
+      "filename": "sec-walmart-10q-0.html",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000102/wmt-20260430.htm",
+      "doc_type": "financial_html",
+      "bytes": 1154833,
+      "extracted_chars": 1154833,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "7,958,079,155",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "15,000,000",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "95.760",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "92.794",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "92.948",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "28.182",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "sec-walmart-10k-1",
+      "filename": "sec-walmart-10k-1.html",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+      "doc_type": "financial_html",
+      "bytes": 2323981,
+      "extracted_chars": 2323981,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "391,703,475,732",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "7,972,402,501",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "1,056,829",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "98.245",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "28.513",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "21.667",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "sec-exxon-10q-0",
+      "filename": "sec-exxon-10q-0.html",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000093/xom-20260630.htm",
+      "doc_type": "financial_html",
+      "bytes": 3118829,
+      "extracted_chars": 3118829,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "4,111,911,960",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "10,960,111",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "10,959,598",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "10,515,933",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "10,491,296",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "11,642,428",
+          "note": "long grouped figure, typically inside a table"
+        }
+      ]
+    },
+    {
+      "doc_id": "irs-f1040",
+      "filename": "irs-f1040.pdf",
+      "source_url": "https://www.irs.gov/pub/irs-pdf/f1040.pdf",
+      "doc_type": "scanned_pdf",
+      "bytes": 220237,
+      "extracted_chars": 20668,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "301.9100",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "irs-i1040gi",
+      "filename": "irs-i1040gi.pdf",
+      "source_url": "https://www.irs.gov/pub/irs-pdf/i1040gi.pdf",
+      "doc_type": "scanned_pdf",
+      "bytes": 4434643,
+      "extracted_chars": 989207,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "1,000,000",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "1,252,700",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "body_text",
+          "needle": "Contact-Us",
+          "note": "rare compound proper noun"
+        },
+        {
+          "kind": "body_text",
+          "needle": "Forms-Pubs",
+          "note": "rare compound proper noun"
+        },
+        {
+          "kind": "body_text",
+          "needle": "Foreign-Source",
+          "note": "rare compound proper noun"
+        },
+        {
+          "kind": "body_text",
+          "needle": "Employer-Provided",
+          "note": "rare compound proper noun"
+        }
+      ]
+    },
+    {
+      "doc_id": "irs-fw9",
+      "filename": "irs-fw9.pdf",
+      "source_url": "https://www.irs.gov/pub/irs-pdf/fw9.pdf",
+      "doc_type": "scanned_pdf",
+      "bytes": 140815,
+      "extracted_chars": 53586,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "1.1441",
+          "note": "high-precision decimal"
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "doc_id": "irs-f1099msc",
+      "reason": "irs-f1099msc: no unambiguous probe markers found; the document would contribute nothing checkable and is left out rather than scored on guesswork"
+    },
+    {
+      "doc_id": "irs-f941",
+      "reason": "irs-f941: no unambiguous probe markers found; the document would contribute nothing checkable and is left out rather than scored on guesswork"
+    }
+  ],
+  "note": "Probe markers are strings extracted from each document and verified to occur exactly once, so a later search for them is unambiguous. Documents yielding no unambiguous marker are skipped rather than scored on guesswork."
+}

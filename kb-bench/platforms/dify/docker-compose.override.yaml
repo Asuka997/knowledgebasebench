@@ -1,0 +1,31 @@
+# Benchmark overlay for Dify.
+#
+# The upstream compose file is used as published. This overlay only joins the
+# services that must reach the shared embedding endpoint to the benchmark
+# network; it changes no service definitions and adds no ports.
+
+services:
+  api:
+    networks:
+      - default
+      - ssrf_proxy_network
+      - kbbench
+
+  worker:
+    networks:
+      - default
+      - ssrf_proxy_network
+      - kbbench
+
+  # Model credentials are validated by the provider plugin, which runs inside
+  # the daemon rather than in the api container, so the daemon needs the route
+  # to the shared embedding endpoint too.
+  plugin_daemon:
+    networks:
+      - default
+      - kbbench
+
+networks:
+  kbbench:
+    external: true
+    name: kbbench

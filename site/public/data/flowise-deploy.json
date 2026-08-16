@@ -1,0 +1,17 @@
+{
+  "platform": "flowise",
+  "seconds_to_ready": 10,
+  "running_containers": 1,
+  "declared_services": 1,
+  "idle_mem_mb": 347.1,
+  "images": [
+    "flowiseai/flowise:3.0.6"
+  ],
+  "per_container": [
+    {
+      "name": "flowise",
+      "mem": "347.1MiB",
+      "cpu": "0.00%"
+    }
+  ]
+}

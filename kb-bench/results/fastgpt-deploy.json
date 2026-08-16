@@ -1,0 +1,87 @@
+{
+  "platform": "fastgpt",
+  "seconds_to_ready": 239,
+  "container_count": 13,
+  "services": [
+    "fastgpt-mongo",
+    "fastgpt-minio",
+    "fastgpt-plugin",
+    "fastgpt-vector",
+    "fastgpt-code-sandbox",
+    "fastgpt-redis",
+    "fastgpt-app",
+    "fastgpt-opensandbox-server",
+    "fastgpt-volume-manager",
+    "fastgpt-agent-sandbox-proxy",
+    "fastgpt-aiproxy-pg",
+    "fastgpt-aiproxy",
+    "fastgpt-mcp-server"
+  ],
+  "per_container": [
+    {
+      "name": "fastgpt-agent-sandbox-proxy",
+      "mem": "908KiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "fastgpt-aiproxy",
+      "mem": "35.7MiB",
+      "cpu": "1.65%"
+    },
+    {
+      "name": "fastgpt-aiproxy-pg",
+      "mem": "43.42MiB",
+      "cpu": "0.06%"
+    },
+    {
+      "name": "fastgpt-app",
+      "mem": "71.46MiB",
+      "cpu": "0.02%"
+    },
+    {
+      "name": "fastgpt-code-sandbox",
+      "mem": "945.1MiB",
+      "cpu": "0.15%"
+    },
+    {
+      "name": "fastgpt-mcp-server",
+      "mem": "39.83MiB",
+      "cpu": "0.14%"
+    },
+    {
+      "name": "fastgpt-minio",
+      "mem": "88.16MiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "fastgpt-mongo",
+      "mem": "172MiB",
+      "cpu": "0.50%"
+    },
+    {
+      "name": "fastgpt-opensandbox-server",
+      "mem": "100MiB",
+      "cpu": "13.54%"
+    },
+    {
+      "name": "fastgpt-pg",
+      "mem": "30.72MiB",
+      "cpu": "0.01%"
+    },
+    {
+      "name": "fastgpt-plugin",
+      "mem": "136.5MiB",
+      "cpu": "0.30%"
+    },
+    {
+      "name": "fastgpt-redis",
+      "mem": "3.062MiB",
+      "cpu": "0.10%"
+    },
+    {
+      "name": "fastgpt-volume-manager",
+      "mem": "24.71MiB",
+      "cpu": "0.00%"
+    }
+  ]
+}

@@ -1,0 +1,529 @@
+{
+  "documents": [
+    {
+      "doc_id": "arxiv-2608.11973v2",
+      "filename": "arxiv-2608.11973v2.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.11973v2",
+      "doc_type": "paper_pdf",
+      "bytes": 626154,
+      "extracted_chars": 39377,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "2401.04055",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2402.09906",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2507.15245",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2004.07180",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2505.21815",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "body_text",
+          "needle": "Gemini-2",
+          "note": "rare compound proper noun"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.12138v1",
+      "filename": "arxiv-2608.12138v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.12138v1",
+      "doc_type": "paper_pdf",
+      "bytes": 135533,
+      "extracted_chars": 14878,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "10.64898",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "30.26351194",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2505.08775",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "10.3390",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2510.15782",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "10.2196",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.12820v1",
+      "filename": "arxiv-2608.12820v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.12820v1",
+      "doc_type": "paper_pdf",
+      "bytes": 445911,
+      "extracted_chars": 36807,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "2005.11401",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2312.10997",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2510.00908",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2109.02789",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "2007.01852",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "1911.02116",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.13004v1",
+      "filename": "arxiv-2608.13004v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.13004v1",
+      "doc_type": "paper_pdf",
+      "bytes": 203649,
+      "extracted_chars": 62167,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "0.59634",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.60925",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.60247",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.60727",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.66393",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.68064",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "arxiv-2608.13237v1",
+      "filename": "arxiv-2608.13237v1.pdf",
+      "source_url": "https://arxiv.org/pdf/2608.13237v1",
+      "doc_type": "paper_pdf",
+      "bytes": 221662,
+      "extracted_chars": 40805,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "0.1205",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.5285",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.03983",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.00571",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.07228",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "0.36375",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "irs-f1040",
+      "filename": "irs-f1040.pdf",
+      "source_url": "https://www.irs.gov/pub/irs-pdf/f1040.pdf",
+      "doc_type": "scanned_pdf",
+      "bytes": 220237,
+      "extracted_chars": 20668,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "301.9100",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "irs-fw9",
+      "filename": "irs-fw9.pdf",
+      "source_url": "https://www.irs.gov/pub/irs-pdf/fw9.pdf",
+      "doc_type": "scanned_pdf",
+      "bytes": 140815,
+      "extracted_chars": 53586,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "1.1441",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "sec-amazon-10q-1",
+      "filename": "sec-amazon-10q-1.html",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000014/amzn-20260331.htm",
+      "doc_type": "financial_html",
+      "bytes": 1241244,
+      "extracted_chars": 1241244,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "10,757,109,436",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "7,177,798",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "47.509",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "47.510",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "39.309",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "18.812",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "sec-apple-10q-0",
+      "filename": "sec-apple-10q-0.html",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/aapl-20260627.htm",
+      "doc_type": "financial_html",
+      "bytes": 1018210,
+      "extracted_chars": 1018210,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "14,594,180,000",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "50,400,000",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "14,608,963",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "14,773,260",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "232.405",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "17.613",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "sec-apple-10q-1",
+      "filename": "sec-apple-10q-1.html",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/aapl-20260328.htm",
+      "doc_type": "financial_html",
+      "bytes": 999810,
+      "extracted_chars": 999810,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "14,687,356,000",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "50,400,000",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "14,667,688",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "14,773,260",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "232.405",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "17.613",
+          "note": "high-precision decimal"
+        }
+      ]
+    },
+    {
+      "doc_id": "sec-walmart-10q-0",
+      "filename": "sec-walmart-10q-0.html",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000102/wmt-20260430.htm",
+      "doc_type": "financial_html",
+      "bytes": 1154833,
+      "extracted_chars": 1154833,
+      "markers": [
+        {
+          "kind": "table_cell",
+          "needle": "7,958,079,155",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "15,000,000",
+          "note": "long grouped figure, typically inside a table"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "95.760",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "92.794",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "92.948",
+          "note": "high-precision decimal"
+        },
+        {
+          "kind": "table_cell",
+          "needle": "28.182",
+          "note": "high-precision decimal"
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "doc_id": "irs-f1099msc",
+      "reason": "irs-f1099msc: no unambiguous probe markers found; the document would contribute nothing checkable and is left out rather than scored on guesswork"
+    },
+    {
+      "doc_id": "irs-f941",
+      "reason": "irs-f941: no unambiguous probe markers found; the document would contribute nothing checkable and is left out rather than scored on guesswork"
+    }
+  ],
+  "note": "Probe markers are strings extracted from each document and verified to occur exactly once, so a later search for them is unambiguous. Documents yielding no unambiguous marker are skipped rather than scored on guesswork.",
+  "size_cap_kb": 1300,
+  "excluded_by_cap": [
+    {
+      "doc_id": "arxiv-2608.13384v1",
+      "bytes": 3646530,
+      "doc_type": "paper_pdf",
+      "reason": "larger than the 1300 KB cap"
+    },
+    {
+      "doc_id": "arxiv-2608.12987v1",
+      "bytes": 5626279,
+      "doc_type": "paper_pdf",
+      "reason": "larger than the 1300 KB cap"
+    },
+    {
+      "doc_id": "arxiv-2608.12845v1",
+      "bytes": 1648758,
+      "doc_type": "paper_pdf",
+      "reason": "larger than the 1300 KB cap"
+    },
+    {
+      "doc_id": "arxiv-2608.12812v1",
+      "bytes": 1767669,
+      "doc_type": "paper_pdf",
+      "reason": "larger than the 1300 KB cap"
+    },
+    {
+      "doc_id": "arxiv-2608.12741v1",
+      "bytes": 4042274,
+      "doc_type": "paper_pdf",
+      "reason": "larger than the 1300 KB cap"
+    },
+    {
+      "doc_id": "arxiv-2608.12532v1",
+      "bytes": 15063223,
+      "doc_type": "paper_pdf",
+      "reason": "larger than the 1300 KB cap"
+    },
+    {
+      "doc_id": "arxiv-2608.12184v1",
+      "bytes": 2613743,
+      "doc_type": "paper_pdf",
+      "reason": "larger than the 1300 KB cap"
+    },
+    {
+      "doc_id": "arxiv-2608.12428v1",
+      "bytes": 2991930,
+      "doc_type": "paper_pdf",
+      "reason": "larger than the 1300 KB cap"
+    },
+    {
+      "doc_id": "sec-microsoft-10k-0",
+      "bytes": 8585501,
+      "doc_type": "financial_html",
+      "reason": "larger than the 1300 KB cap"
+    },
+    {
+      "doc_id": "sec-microsoft-10q-1",
+      "bytes": 7731948,
+      "doc_type": "financial_html",
+      "reason": "larger than the 1300 KB cap"
+    },
+    {
+      "doc_id": "sec-amazon-10q-0",
+      "bytes": 1591422,
+      "doc_type": "financial_html",
+      "reason": "larger than the 1300 KB cap"
+    },
+    {
+      "doc_id": "sec-alphabet-10q-0",
+      "bytes": 2464133,
+      "doc_type": "financial_html",
+      "reason": "larger than the 1300 KB cap"
+    },
+    {
+      "doc_id": "sec-alphabet-10q-1",
+      "bytes": 1714713,
+      "doc_type": "financial_html",
+      "reason": "larger than the 1300 KB cap"
+    },
+    {
+      "doc_id": "sec-jnj-10q-0",
+      "bytes": 2746633,
+      "doc_type": "financial_html",
+      "reason": "larger than the 1300 KB cap"
+    },
+    {
+      "doc_id": "sec-jnj-10q-1",
+      "bytes": 1932046,
+      "doc_type": "financial_html",
+      "reason": "larger than the 1300 KB cap"
+    },
+    {
+      "doc_id": "sec-jpmorgan-10q-0",
+      "bytes": 11513874,
+      "doc_type": "financial_html",
+      "reason": "larger than the 1300 KB cap"
+    },
+    {
+      "doc_id": "sec-jpmorgan-10q-1",
+      "bytes": 9164610,
+      "doc_type": "financial_html",
+      "reason": "larger than the 1300 KB cap"
+    },
+    {
+      "doc_id": "sec-walmart-10k-1",
+      "bytes": 2323981,
+      "doc_type": "financial_html",
+      "reason": "larger than the 1300 KB cap"
+    },
+    {
+      "doc_id": "sec-exxon-10q-0",
+      "bytes": 3118829,
+      "doc_type": "financial_html",
+      "reason": "larger than the 1300 KB cap"
+    },
+    {
+      "doc_id": "irs-i1040gi",
+      "bytes": 4434643,
+      "doc_type": "scanned_pdf",
+      "reason": "larger than the 1300 KB cap"
+    }
+  ],
+  "cap_rationale": "Documents above the cap are almost entirely large SEC HTML filings whose bulk is markup rather than content. One 11 MB filing yields more chunks than forty other documents combined, so including them would make the benchmark a measurement of four outliers. The full manifest and query set are preserved alongside as manifest.full.json and queries.full.json."
+}

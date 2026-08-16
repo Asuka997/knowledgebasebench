@@ -1,0 +1,41 @@
+{
+  "platform": "ragflow",
+  "seconds_to_ready": 511,
+  "running_containers": 5,
+  "declared_services": 5,
+  "idle_mem_mb": 8517.3,
+  "images": [
+    "elasticsearch:8.11.3",
+    "infiniflow/ragflow:v0.26.4",
+    "mysql:8.0.39",
+    "pgsty/minio:RELEASE.2026-03-25T00-00-00Z",
+    "valkey/valkey:8"
+  ],
+  "per_container": [
+    {
+      "name": "ragflow-es01-1",
+      "mem": "4.287GiB",
+      "cpu": "0.28%"
+    },
+    {
+      "name": "ragflow-minio-1",
+      "mem": "74.88MiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "ragflow-mysql-1",
+      "mem": "431.4MiB",
+      "cpu": "0.34%"
+    },
+    {
+      "name": "ragflow-ragflow-cpu-1",
+      "mem": "3.526GiB",
+      "cpu": "0.48%"
+    },
+    {
+      "name": "ragflow-redis-1",
+      "mem": "10.48MiB",
+      "cpu": "0.17%"
+    }
+  ]
+}

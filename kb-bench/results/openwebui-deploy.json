@@ -1,0 +1,17 @@
+{
+  "platform": "openwebui",
+  "seconds_to_ready": 18,
+  "running_containers": 1,
+  "declared_services": 1,
+  "idle_mem_mb": 664.3,
+  "images": [
+    "ghcr.io/open-webui/open-webui:v0.11.0"
+  ],
+  "per_container": [
+    {
+      "name": "open-webui",
+      "mem": "664.3MiB",
+      "cpu": "0.19%"
+    }
+  ]
+}

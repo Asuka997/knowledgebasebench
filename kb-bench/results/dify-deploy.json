@@ -1,0 +1,98 @@
+{
+  "platform": "dify",
+  "seconds_to_ready": 39,
+  "running_containers": 15,
+  "declared_services": 16,
+  "idle_mem_mb": 1948.1,
+  "images": [
+    "busybox:latest",
+    "langgenius/dify-agent-backend:1.16.1",
+    "langgenius/dify-agent-local-sandbox:1.16.1",
+    "langgenius/dify-api:1.16.1",
+    "langgenius/dify-plugin-daemon:0.6.3-local",
+    "langgenius/dify-sandbox:0.2.15",
+    "langgenius/dify-web:1.16.1",
+    "nginx:latest",
+    "postgres:15-alpine",
+    "redis:6-alpine",
+    "semitechnologies/weaviate:1.27.0",
+    "ubuntu/squid:latest"
+  ],
+  "per_container": [
+    {
+      "name": "dify-agent_backend-1",
+      "mem": "99.3MiB",
+      "cpu": "0.10%"
+    },
+    {
+      "name": "dify-agent_ssrf_proxy-1",
+      "mem": "22.18MiB",
+      "cpu": "0.01%"
+    },
+    {
+      "name": "dify-api-1",
+      "mem": "401.4MiB",
+      "cpu": "0.02%"
+    },
+    {
+      "name": "dify-api_websocket-1",
+      "mem": "392.8MiB",
+      "cpu": "0.02%"
+    },
+    {
+      "name": "dify-db_postgres-1",
+      "mem": "63.6MiB",
+      "cpu": "2.69%"
+    },
+    {
+      "name": "dify-local_sandbox-1",
+      "mem": "3.102MiB",
+      "cpu": "0.04%"
+    },
+    {
+      "name": "dify-nginx-1",
+      "mem": "8.219MiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "dify-plugin_daemon-1",
+      "mem": "14.7MiB",
+      "cpu": "0.09%"
+    },
+    {
+      "name": "dify-redis-1",
+      "mem": "2.582MiB",
+      "cpu": "0.11%"
+    },
+    {
+      "name": "dify-sandbox-1",
+      "mem": "61.99MiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "dify-ssrf_proxy-1",
+      "mem": "22.47MiB",
+      "cpu": "0.01%"
+    },
+    {
+      "name": "dify-weaviate-1",
+      "mem": "34.22MiB",
+      "cpu": "0.09%"
+    },
+    {
+      "name": "dify-web-1",
+      "mem": "44.18MiB",
+      "cpu": "0.00%"
+    },
+    {
+      "name": "dify-worker-1",
+      "mem": "395.2MiB",
+      "cpu": "0.09%"
+    },
+    {
+      "name": "dify-worker_beat-1",
+      "mem": "382.2MiB",
+      "cpu": "0.00%"
+    }
+  ]
+}

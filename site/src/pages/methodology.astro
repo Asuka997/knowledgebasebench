@@ -1,0 +1,142 @@
+---
+import Base from '../layouts/Base.astro';
+import summary from '../data/summary.json';
+---
+
+<Base
+  title="Methodology"
+  description="How the platforms were deployed, what was measured, how scores are weighted, and what the results cannot tell you."
+  testedOn={new Date(summary.tested_on ?? Date.now())}
+  lastReviewed={new Date(summary.tested_on ?? Date.now())}
+  rawData="/benchmark/"
+>
+  <h1>Methodology</h1>
+
+  <p class="lede">
+    Everything on this site comes from deploying the software and measuring it.
+    This page states exactly how, including the parts that weaken the result.
+  </p>
+
+  <div class="tldr">
+    <h2>The short version</h2>
+    <p>
+      One host, one platform at a time, one shared embedding model. Facts are
+      planted in real public documents; a platform scores by whether those facts
+      survive its parser and whether its own retrieval can find them again. No
+      language model judges any result.
+    </p>
+  </div>
+
+  <h2>Why no model scores anything</h2>
+  <p>
+    A benchmark where a model writes the questions, answers them and marks them
+    is grading its own homework: a confident wrong answer gets full marks. So
+    the answer to every question here is a string lifted verbatim from the
+    source document, chosen by a deterministic rule and verified to occur
+    exactly once in that document.
+  </p>
+  <p>
+    A model is used in exactly one place — phrasing a natural question around a
+    fact that was already extracted. It never decides what the answer is and
+    never sees a platform's response. A badly phrased question is simply harder
+    for every platform equally; it cannot turn a wrong answer into a right one.
+  </p>
+
+  <h2>Controls</h2>
+  <ul>
+    <li>
+      <strong>One embedding model.</strong> Every platform is pointed at the
+      same locally served <code>bge-m3</code>. Differences in retrieval
+      therefore reflect chunking and ranking, not embeddings.
+    </li>
+    <li>
+      <strong>One platform at a time.</strong> Memory measured while six stacks
+      compete for one machine measures the machine.
+    </li>
+    <li>
+      <strong>Timing includes the image pull</strong>, because that is the wait
+      an operator actually has on a clean host.
+    </li>
+    <li>
+      <strong>Published images and official compose files</strong> wherever
+      upstream provides one that starts. Where a compose file was written for
+      this benchmark instead, the file says why at the top and the reason is
+      repeated on the platform's page.
+    </li>
+  </ul>
+
+  <h2>What each dimension measures</h2>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Dimension</th><th>Weight</th><th>How it is measured</th><th>Model involved</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Setup and time to first knowledge base</td><td class="num">20%</td><td>Seconds from <code>compose up</code> to a served request, plus the manual edits required before first start</td><td>none</td></tr>
+        <tr><td>Parsing fidelity</td><td class="num">20%</td><td>Share of planted facts found in the chunks the platform stored</td><td>none</td></tr>
+        <tr><td>Retrieval accuracy</td><td class="num">15%</td><td>Share of questions whose answer appears in the platform's own top-k context</td><td>none</td></tr>
+        <tr><td>Workflow orchestration</td><td class="num">15%</td><td>Feature audit against published documentation, stated per platform</td><td>none</td></tr>
+        <tr><td>Self-host footprint</td><td class="num">10%</td><td>Container count and peak memory sampled every 5s during ingestion</td><td>none</td></tr>
+        <tr><td>Ecosystem and integrations</td><td class="num">10%</td><td>Count of first-party integrations from public documentation</td><td>none</td></tr>
+        <tr><td>Licence and commercial terms</td><td class="num">10%</td><td>Reading the licence text</td><td>none</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    The weighting is a judgement and reasonable people would weight it
+    differently. That is why the raw per-item results are published: anyone who
+    disagrees can recompute the table with their own weights.
+  </p>
+
+  <h2>The corpus</h2>
+  <p>
+    {summary.corpus.documents} public documents — arXiv papers, SEC filings and
+    US tax forms — each listed with its source URL. Nothing was written for the
+    test: synthetic documents are too uniform to separate one parser from
+    another, and a reader cannot verify them.
+  </p>
+  <p>
+    Documents above {summary.corpus.size_cap_kb} KB were excluded. Those were
+    large SEC HTML filings whose bulk is markup rather than content; a single
+    11 MB filing produces more chunks than forty other documents combined, and
+    leaving them in would have made the benchmark a measurement of four
+    outliers. The uncapped manifest is published alongside the capped one.
+  </p>
+
+  <h2>What this cannot tell you</h2>
+  <ul>
+    <li>
+      <strong>Two platforms cannot be measured exactly on parsing.</strong>
+      AnythingLLM and Open WebUI expose no API listing a document's stored
+      chunks, so their figure comes from exhaustive retrieval and can only
+      under-report. Those numbers are marked, and a missing fact there means
+      <em>not observed</em>, not <em>dropped</em>.
+    </li>
+    <li>
+      <strong>Embedding ran on CPU.</strong> That affects throughput, not
+      quality, and affects every platform equally — but the latency figures are
+      not what you would see with a GPU.
+    </li>
+    <li>
+      <strong>One run per platform.</strong> Latency percentiles are indicative,
+      not rigorous.
+    </li>
+    <li>
+      <strong>One hardware configuration.</strong> The spec is recorded in the
+      run manifest; results may differ elsewhere.
+    </li>
+    <li>
+      <strong>Retrieval is measured, not answer quality.</strong> Whether a
+      platform then writes a good answer from the retrieved context is a
+      property of the language model, which is held constant here on purpose.
+    </li>
+  </ul>
+
+  <h2>Reproducing it</h2>
+  <p>
+    The harness is open source. On a Linux host with Docker, roughly 32 GB of
+    RAM and 100 GB of disk, <code>bash scripts/reproduce.sh</code> rebuilds the
+    corpus from its public sources and re-runs every platform. Expect several
+    hours; CPU embedding is the bottleneck.
+  </p>
+</Base>

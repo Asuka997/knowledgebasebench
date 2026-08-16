@@ -1,0 +1,1475 @@
+{
+  "platform": "openwebui",
+  "version": "0.11.0",
+  "chunks_are_exact": false,
+  "unmeasurable_reason": "",
+  "fatal_error": "",
+  "documents": [
+    {
+      "doc_id": "arxiv-2608.11973v2",
+      "ingested": true,
+      "chunk_count": 29,
+      "ingest_seconds": 38.61818284299807,
+      "error": ""
+    },
+    {
+      "doc_id": "arxiv-2608.12138v1",
+      "ingested": true,
+      "chunk_count": 49,
+      "ingest_seconds": 22.954725780000445,
+      "error": ""
+    },
+    {
+      "doc_id": "arxiv-2608.12820v1",
+      "ingested": true,
+      "chunk_count": 76,
+      "ingest_seconds": 39.91456548200222,
+      "error": ""
+    },
+    {
+      "doc_id": "arxiv-2608.13004v1",
+      "ingested": true,
+      "chunk_count": 99,
+      "ingest_seconds": 72.35534153199842,
+      "error": ""
+    },
+    {
+      "doc_id": "arxiv-2608.13237v1",
+      "ingested": true,
+      "chunk_count": 117,
+      "ingest_seconds": 54.17113901499397,
+      "error": ""
+    },
+    {
+      "doc_id": "irs-f1040",
+      "ingested": true,
+      "chunk_count": 122,
+      "ingest_seconds": 21.72953714000323,
+      "error": ""
+    },
+    {
+      "doc_id": "irs-fw9",
+      "ingested": true,
+      "chunk_count": 135,
+      "ingest_seconds": 54.35898420900048,
+      "error": ""
+    },
+    {
+      "doc_id": "sec-amazon-10q-1",
+      "ingested": true,
+      "chunk_count": 151,
+      "ingest_seconds": 288.61259656699985,
+      "error": ""
+    },
+    {
+      "doc_id": "sec-apple-10q-0",
+      "ingested": true,
+      "chunk_count": 161,
+      "ingest_seconds": 148.93381074399804,
+      "error": ""
+    },
+    {
+      "doc_id": "sec-apple-10q-1",
+      "ingested": true,
+      "chunk_count": 167,
+      "ingest_seconds": 150.26539187800518,
+      "error": ""
+    },
+    {
+      "doc_id": "sec-walmart-10q-0",
+      "ingested": true,
+      "chunk_count": 175,
+      "ingest_seconds": 192.96160436100035,
+      "error": ""
+    }
+  ],
+  "parsing": [
+    {
+      "doc_id": "arxiv-2608.11973v2",
+      "found": [
+        "2401.04055",
+        "2402.09906",
+        "2507.15245",
+        "2004.07180",
+        "2505.21815",
+        "Gemini-2"
+      ],
+      "missed": [],
+      "rate": 1.0
+    },
+    {
+      "doc_id": "arxiv-2608.12138v1",
+      "found": [
+        "10.64898",
+        "30.26351194",
+        "2505.08775",
+        "10.3390",
+        "2510.15782",
+        "10.2196"
+      ],
+      "missed": [],
+      "rate": 1.0
+    },
+    {
+      "doc_id": "arxiv-2608.12820v1",
+      "found": [
+        "2005.11401",
+        "2312.10997",
+        "2510.00908",
+        "2109.02789",
+        "2007.01852",
+        "1911.02116"
+      ],
+      "missed": [],
+      "rate": 1.0
+    },
+    {
+      "doc_id": "arxiv-2608.13004v1",
+      "found": [
+        "0.59634",
+        "0.60925",
+        "0.60247",
+        "0.60727",
+        "0.66393",
+        "0.68064"
+      ],
+      "missed": [],
+      "rate": 1.0
+    },
+    {
+      "doc_id": "arxiv-2608.13237v1",
+      "found": [
+        "0.1205",
+        "0.5285",
+        "0.03983",
+        "0.00571",
+        "0.07228",
+        "0.36375"
+      ],
+      "missed": [],
+      "rate": 1.0
+    },
+    {
+      "doc_id": "irs-f1040",
+      "found": [
+        "301.9100"
+      ],
+      "missed": [],
+      "rate": 1.0
+    },
+    {
+      "doc_id": "irs-fw9",
+      "found": [],
+      "missed": [
+        "1.1441"
+      ],
+      "rate": 0.0
+    },
+    {
+      "doc_id": "sec-amazon-10q-1",
+      "found": [],
+      "missed": [
+        "10,757,109,436",
+        "7,177,798",
+        "47.509",
+        "47.510",
+        "39.309",
+        "18.812"
+      ],
+      "rate": 0.0
+    },
+    {
+      "doc_id": "sec-apple-10q-0",
+      "found": [
+        "14,594,180,000",
+        "232.405"
+      ],
+      "missed": [
+        "50,400,000",
+        "14,608,963",
+        "14,773,260",
+        "17.613"
+      ],
+      "rate": 0.3333
+    },
+    {
+      "doc_id": "sec-apple-10q-1",
+      "found": [
+        "232.405"
+      ],
+      "missed": [
+        "14,687,356,000",
+        "50,400,000",
+        "14,667,688",
+        "14,773,260",
+        "17.613"
+      ],
+      "rate": 0.1667
+    },
+    {
+      "doc_id": "sec-walmart-10q-0",
+      "found": [],
+      "missed": [
+        "7,958,079,155",
+        "15,000,000",
+        "95.760",
+        "92.794",
+        "92.948",
+        "28.182"
+      ],
+      "rate": 0.0
+    }
+  ],
+  "retrieval": [
+    {
+      "query_id": "q0004",
+      "correct": false,
+      "detail": "0/1 facts present"
+    },
+    {
+      "query_id": "q0005",
+      "correct": false,
+      "detail": "0/1 facts present"
+    },
+    {
+      "query_id": "q0006",
+      "correct": true,
+      "detail": "2/2 facts present"
+    },
+    {
+      "query_id": "q0016",
+      "correct": true,
+      "detail": "1/1 facts present"
+    },
+    {
+      "query_id": "q0017",
+      "correct": true,
+      "detail": "1/1 facts present"
+    },
+    {
+      "query_id": "q0018",
+      "correct": true,
+      "detail": "2/2 facts present"
+    },
+    {
+      "query_id": "q0031",
+      "correct": true,
+      "detail": "1/1 facts present"
+    },
+    {
+      "query_id": "q0032",
+      "correct": true,
+      "detail": "1/1 facts present"
+    },
+    {
+      "query_id": "q0033",
+      "correct": true,
+      "detail": "2/2 facts present"
+    },
+    {
+      "query_id": "q0056",
+      "correct": true,
+      "detail": "1/1 facts present"
+    },
+    {
+      "query_id": "q0057",
+      "correct": true,
+      "detail": "1/1 facts present"
+    },
+    {
+      "query_id": "q0058",
+      "correct": true,
+      "detail": "2/2 facts present"
+    },
+    {
+      "query_id": "q0065",
+      "correct": true,
+      "detail": "1/1 facts present"
+    },
+    {
+      "query_id": "q0066",
+      "correct": true,
+      "detail": "1/1 facts present"
+    },
+    {
+      "query_id": "q0067",
+      "correct": true,
+      "detail": "2/2 facts present"
+    },
+    {
+      "query_id": "q0074",
+      "correct": true,
+      "detail": "1/1 facts present"
+    },
+    {
+      "query_id": "q0075",
+      "correct": false,
+      "detail": "0/1 facts present"
+    },
+    {
+      "query_id": "q0076",
+      "correct": false,
+      "detail": "1/2 facts present"
+    },
+    {
+      "query_id": "q0077",
+      "correct": true,
+      "detail": "1/1 facts present"
+    },
+    {
+      "query_id": "q0078",
+      "correct": false,
+      "detail": "0/1 facts present"
+    },
+    {
+      "query_id": "q0079",
+      "correct": false,
+      "detail": "1/2 facts present"
+    },
+    {
+      "query_id": "q0089",
+      "correct": false,
+      "detail": "0/1 facts present"
+    },
+    {
+      "query_id": "q0090",
+      "correct": true,
+      "detail": "1/1 facts present"
+    },
+    {
+      "query_id": "q0091",
+      "correct": false,
+      "detail": "0/2 facts present"
+    },
+    {
+      "query_id": "q0110",
+      "correct": false,
+      "detail": "0/1 facts present"
+    },
+    {
+      "query_id": "q0111",
+      "correct": true,
+      "detail": "1/1 facts present"
+    },
+    {
+      "query_id": "q0112",
+      "correct": false,
+      "detail": "0/2 facts present"
+    },
+    {
+      "query_id": "q0119",
+      "correct": false,
+      "detail": "0/1 facts present"
+    },
+    {
+      "query_id": "q0123",
+      "correct": true,
+      "detail": "1/1 facts present"
+    }
+  ],
+  "latency_ms": {
+    "count": 29,
+    "p50": 282.8,
+    "p95": 309.4
+  },
+  "resource_samples": [
+    {
+      "at": 1786843412.2,
+      "mem_bytes": 785068851,
+      "cpu_percent": 51.53,
+      "containers": 1
+    },
+    {
+      "at": 1786843418.3,
+      "mem_bytes": 785907712,
+      "cpu_percent": 0.4,
+      "containers": 1
+    },
+    {
+      "at": 1786843424.4,
+      "mem_bytes": 785802854,
+      "cpu_percent": 0.53,
+      "containers": 1
+    },
+    {
+      "at": 1786843430.6,
+      "mem_bytes": 785907712,
+      "cpu_percent": 0.4,
+      "containers": 1
+    },
+    {
+      "at": 1786843436.7,
+      "mem_bytes": 791989452,
+      "cpu_percent": 0.47,
+      "containers": 1
+    },
+    {
+      "at": 1786843442.9,
+      "mem_bytes": 791884595,
+      "cpu_percent": 0.49,
+      "containers": 1
+    },
+    {
+      "at": 1786843449.0,
+      "mem_bytes": 791989452,
+      "cpu_percent": 0.97,
+      "containers": 1
+    },
+    {
+      "at": 1786843455.3,
+      "mem_bytes": 799119769,
+      "cpu_percent": 0.4,
+      "containers": 1
+    },
+    {
+      "at": 1786843461.5,
+      "mem_bytes": 799119769,
+      "cpu_percent": 0.47,
+      "containers": 1
+    },
+    {
+      "at": 1786843467.6,
+      "mem_bytes": 802580070,
+      "cpu_percent": 0.47,
+      "containers": 1
+    },
+    {
+      "at": 1786843473.7,
+      "mem_bytes": 803209216,
+      "cpu_percent": 4.47,
+      "containers": 1
+    },
+    {
+      "at": 1786843480.1,
+      "mem_bytes": 806040371,
+      "cpu_percent": 0.3,
+      "containers": 1
+    },
+    {
+      "at": 1786843486.3,
+      "mem_bytes": 806145228,
+      "cpu_percent": 0.4,
+      "containers": 1
+    },
+    {
+      "at": 1786843492.4,
+      "mem_bytes": 806459801,
+      "cpu_percent": 0.39,
+      "containers": 1
+    },
+    {
+      "at": 1786843498.5,
+      "mem_bytes": 809815244,
+      "cpu_percent": 0.42,
+      "containers": 1
+    },
+    {
+      "at": 1786843504.7,
+      "mem_bytes": 809710387,
+      "cpu_percent": 0.45,
+      "containers": 1
+    },
+    {
+      "at": 1786843510.8,
+      "mem_bytes": 809710387,
+      "cpu_percent": 0.48,
+      "containers": 1
+    },
+    {
+      "at": 1786843516.9,
+      "mem_bytes": 812331827,
+      "cpu_percent": 35.1,
+      "containers": 1
+    },
+    {
+      "at": 1786843523.4,
+      "mem_bytes": 813065830,
+      "cpu_percent": 0.31,
+      "containers": 1
+    },
+    {
+      "at": 1786843529.5,
+      "mem_bytes": 813065830,
+      "cpu_percent": 0.48,
+      "containers": 1
+    },
+    {
+      "at": 1786843535.6,
+      "mem_bytes": 813380403,
+      "cpu_percent": 0.42,
+      "containers": 1
+    },
+    {
+      "at": 1786843541.8,
+      "mem_bytes": 813590118,
+      "cpu_percent": 0.85,
+      "containers": 1
+    },
+    {
+      "at": 1786843547.9,
+      "mem_bytes": 813904691,
+      "cpu_percent": 0.41,
+      "containers": 1
+    },
+    {
+      "at": 1786843554.1,
+      "mem_bytes": 814219264,
+      "cpu_percent": 0.49,
+      "containers": 1
+    },
+    {
+      "at": 1786843560.2,
+      "mem_bytes": 818832998,
+      "cpu_percent": 0.49,
+      "containers": 1
+    },
+    {
+      "at": 1786843566.4,
+      "mem_bytes": 818832998,
+      "cpu_percent": 0.42,
+      "containers": 1
+    },
+    {
+      "at": 1786843572.5,
+      "mem_bytes": 818728140,
+      "cpu_percent": 0.4,
+      "containers": 1
+    },
+    {
+      "at": 1786843578.7,
+      "mem_bytes": 818728140,
+      "cpu_percent": 0.39,
+      "containers": 1
+    },
+    {
+      "at": 1786843584.8,
+      "mem_bytes": 818623283,
+      "cpu_percent": 0.34,
+      "containers": 1
+    },
+    {
+      "at": 1786843590.9,
+      "mem_bytes": 823656448,
+      "cpu_percent": 30.48,
+      "containers": 1
+    },
+    {
+      "at": 1786843597.3,
+      "mem_bytes": 823971020,
+      "cpu_percent": 0.81,
+      "containers": 1
+    },
+    {
+      "at": 1786843603.4,
+      "mem_bytes": 823866163,
+      "cpu_percent": 0.51,
+      "containers": 1
+    },
+    {
+      "at": 1786843609.6,
+      "mem_bytes": 823866163,
+      "cpu_percent": 0.46,
+      "containers": 1
+    },
+    {
+      "at": 1786843615.7,
+      "mem_bytes": 823761305,
+      "cpu_percent": 0.47,
+      "containers": 1
+    },
+    {
+      "at": 1786843621.9,
+      "mem_bytes": 827536179,
+      "cpu_percent": 0.41,
+      "containers": 1
+    },
+    {
+      "at": 1786843628.0,
+      "mem_bytes": 827536179,
+      "cpu_percent": 0.4,
+      "containers": 1
+    },
+    {
+      "at": 1786843634.2,
+      "mem_bytes": 827431321,
+      "cpu_percent": 9.32,
+      "containers": 1
+    },
+    {
+      "at": 1786843640.3,
+      "mem_bytes": 827431321,
+      "cpu_percent": 0.46,
+      "containers": 1
+    },
+    {
+      "at": 1786843646.5,
+      "mem_bytes": 830472192,
+      "cpu_percent": 15.18,
+      "containers": 1
+    },
+    {
+      "at": 1786843652.6,
+      "mem_bytes": 830891622,
+      "cpu_percent": 0.43,
+      "containers": 1
+    },
+    {
+      "at": 1786843658.7,
+      "mem_bytes": 833617920,
+      "cpu_percent": 0.41,
+      "containers": 1
+    },
+    {
+      "at": 1786843664.9,
+      "mem_bytes": 833722777,
+      "cpu_percent": 9.49,
+      "containers": 1
+    },
+    {
+      "at": 1786843671.3,
+      "mem_bytes": 835085926,
+      "cpu_percent": 0.32,
+      "containers": 1
+    },
+    {
+      "at": 1786843677.4,
+      "mem_bytes": 835505356,
+      "cpu_percent": 1.01,
+      "containers": 1
+    },
+    {
+      "at": 1786843683.6,
+      "mem_bytes": 835400499,
+      "cpu_percent": 0.46,
+      "containers": 1
+    },
+    {
+      "at": 1786843689.7,
+      "mem_bytes": 835715072,
+      "cpu_percent": 0.48,
+      "containers": 1
+    },
+    {
+      "at": 1786843695.8,
+      "mem_bytes": 836029644,
+      "cpu_percent": 0.38,
+      "containers": 1
+    },
+    {
+      "at": 1786843702.0,
+      "mem_bytes": 839909376,
+      "cpu_percent": 0.45,
+      "containers": 1
+    },
+    {
+      "at": 1786843708.1,
+      "mem_bytes": 839699660,
+      "cpu_percent": 0.41,
+      "containers": 1
+    },
+    {
+      "at": 1786843714.3,
+      "mem_bytes": 839594803,
+      "cpu_percent": 0.48,
+      "containers": 1
+    },
+    {
+      "at": 1786843720.4,
+      "mem_bytes": 839594803,
+      "cpu_percent": 0.47,
+      "containers": 1
+    },
+    {
+      "at": 1786843726.8,
+      "mem_bytes": 860251750,
+      "cpu_percent": 0.3,
+      "containers": 1
+    },
+    {
+      "at": 1786843733.1,
+      "mem_bytes": 867696640,
+      "cpu_percent": 0.31,
+      "containers": 1
+    },
+    {
+      "at": 1786843739.4,
+      "mem_bytes": 867696640,
+      "cpu_percent": 0.3,
+      "containers": 1
+    },
+    {
+      "at": 1786843745.6,
+      "mem_bytes": 867591782,
+      "cpu_percent": 0.72,
+      "containers": 1
+    },
+    {
+      "at": 1786843752.1,
+      "mem_bytes": 867591782,
+      "cpu_percent": 0.29,
+      "containers": 1
+    },
+    {
+      "at": 1786843758.2,
+      "mem_bytes": 867591782,
+      "cpu_percent": 0.42,
+      "containers": 1
+    },
+    {
+      "at": 1786843764.3,
+      "mem_bytes": 867906355,
+      "cpu_percent": 0.48,
+      "containers": 1
+    },
+    {
+      "at": 1786843770.5,
+      "mem_bytes": 868220928,
+      "cpu_percent": 0.48,
+      "containers": 1
+    },
+    {
+      "at": 1786843776.6,
+      "mem_bytes": 868535500,
+      "cpu_percent": 0.47,
+      "containers": 1
+    },
+    {
+      "at": 1786843782.8,
+      "mem_bytes": 868850073,
+      "cpu_percent": 0.47,
+      "containers": 1
+    },
+    {
+      "at": 1786843788.9,
+      "mem_bytes": 869164646,
+      "cpu_percent": 0.34,
+      "containers": 1
+    },
+    {
+      "at": 1786843795.1,
+      "mem_bytes": 869479219,
+      "cpu_percent": 0.41,
+      "containers": 1
+    },
+    {
+      "at": 1786843801.2,
+      "mem_bytes": 869793792,
+      "cpu_percent": 0.98,
+      "containers": 1
+    },
+    {
+      "at": 1786843807.4,
+      "mem_bytes": 870213222,
+      "cpu_percent": 0.5,
+      "containers": 1
+    },
+    {
+      "at": 1786843813.5,
+      "mem_bytes": 870527795,
+      "cpu_percent": 0.46,
+      "containers": 1
+    },
+    {
+      "at": 1786843819.6,
+      "mem_bytes": 870842368,
+      "cpu_percent": 0.42,
+      "containers": 1
+    },
+    {
+      "at": 1786843825.8,
+      "mem_bytes": 871156940,
+      "cpu_percent": 0.47,
+      "containers": 1
+    },
+    {
+      "at": 1786843831.9,
+      "mem_bytes": 871576371,
+      "cpu_percent": 0.48,
+      "containers": 1
+    },
+    {
+      "at": 1786843838.1,
+      "mem_bytes": 871786086,
+      "cpu_percent": 0.48,
+      "containers": 1
+    },
+    {
+      "at": 1786843844.2,
+      "mem_bytes": 872205516,
+      "cpu_percent": 0.47,
+      "containers": 1
+    },
+    {
+      "at": 1786843850.4,
+      "mem_bytes": 872415232,
+      "cpu_percent": 0.48,
+      "containers": 1
+    },
+    {
+      "at": 1786843856.5,
+      "mem_bytes": 872729804,
+      "cpu_percent": 0.43,
+      "containers": 1
+    },
+    {
+      "at": 1786843862.6,
+      "mem_bytes": 873044377,
+      "cpu_percent": 0.48,
+      "containers": 1
+    },
+    {
+      "at": 1786843868.8,
+      "mem_bytes": 873358950,
+      "cpu_percent": 0.42,
+      "containers": 1
+    },
+    {
+      "at": 1786843874.9,
+      "mem_bytes": 873778380,
+      "cpu_percent": 9.42,
+      "containers": 1
+    },
+    {
+      "at": 1786843881.1,
+      "mem_bytes": 874197811,
+      "cpu_percent": 0.97,
+      "containers": 1
+    },
+    {
+      "at": 1786843887.2,
+      "mem_bytes": 874617241,
+      "cpu_percent": 0.41,
+      "containers": 1
+    },
+    {
+      "at": 1786843893.4,
+      "mem_bytes": 874931814,
+      "cpu_percent": 0.91,
+      "containers": 1
+    },
+    {
+      "at": 1786843899.5,
+      "mem_bytes": 875351244,
+      "cpu_percent": 0.4,
+      "containers": 1
+    },
+    {
+      "at": 1786843905.7,
+      "mem_bytes": 875770675,
+      "cpu_percent": 9.9,
+      "containers": 1
+    },
+    {
+      "at": 1786843911.8,
+      "mem_bytes": 876190105,
+      "cpu_percent": 0.4,
+      "containers": 1
+    },
+    {
+      "at": 1786843917.9,
+      "mem_bytes": 876504678,
+      "cpu_percent": 0.41,
+      "containers": 1
+    },
+    {
+      "at": 1786843924.1,
+      "mem_bytes": 876924108,
+      "cpu_percent": 0.4,
+      "containers": 1
+    },
+    {
+      "at": 1786843930.2,
+      "mem_bytes": 877343539,
+      "cpu_percent": 0.48,
+      "containers": 1
+    },
+    {
+      "at": 1786843936.4,
+      "mem_bytes": 877553254,
+      "cpu_percent": 0.4,
+      "containers": 1
+    },
+    {
+      "at": 1786843942.5,
+      "mem_bytes": 877972684,
+      "cpu_percent": 0.47,
+      "containers": 1
+    },
+    {
+      "at": 1786843948.7,
+      "mem_bytes": 878287257,
+      "cpu_percent": 0.94,
+      "containers": 1
+    },
+    {
+      "at": 1786843954.8,
+      "mem_bytes": 878706688,
+      "cpu_percent": 0.48,
+      "containers": 1
+    },
+    {
+      "at": 1786843961.0,
+      "mem_bytes": 879021260,
+      "cpu_percent": 0.94,
+      "containers": 1
+    },
+    {
+      "at": 1786843967.1,
+      "mem_bytes": 879335833,
+      "cpu_percent": 0.47,
+      "containers": 1
+    },
+    {
+      "at": 1786843973.3,
+      "mem_bytes": 879545548,
+      "cpu_percent": 0.46,
+      "containers": 1
+    },
+    {
+      "at": 1786843979.4,
+      "mem_bytes": 879860121,
+      "cpu_percent": 0.46,
+      "containers": 1
+    },
+    {
+      "at": 1786843985.6,
+      "mem_bytes": 880384409,
+      "cpu_percent": 0.49,
+      "containers": 1
+    },
+    {
+      "at": 1786843991.7,
+      "mem_bytes": 880489267,
+      "cpu_percent": 0.47,
+      "containers": 1
+    },
+    {
+      "at": 1786843997.8,
+      "mem_bytes": 880698982,
+      "cpu_percent": 0.48,
+      "containers": 1
+    },
+    {
+      "at": 1786844004.0,
+      "mem_bytes": 881013555,
+      "cpu_percent": 0.44,
+      "containers": 1
+    },
+    {
+      "at": 1786844010.1,
+      "mem_bytes": 880803840,
+      "cpu_percent": 0.41,
+      "containers": 1
+    },
+    {
+      "at": 1786844016.6,
+      "mem_bytes": 902089932,
+      "cpu_percent": 0.3,
+      "containers": 1
+    },
+    {
+      "at": 1786844022.9,
+      "mem_bytes": 904082227,
+      "cpu_percent": 0.3,
+      "containers": 1
+    },
+    {
+      "at": 1786844029.2,
+      "mem_bytes": 904082227,
+      "cpu_percent": 0.29,
+      "containers": 1
+    },
+    {
+      "at": 1786844035.4,
+      "mem_bytes": 904396800,
+      "cpu_percent": 0.45,
+      "containers": 1
+    },
+    {
+      "at": 1786844041.5,
+      "mem_bytes": 904711372,
+      "cpu_percent": 0.4,
+      "containers": 1
+    },
+    {
+      "at": 1786844047.7,
+      "mem_bytes": 904921088,
+      "cpu_percent": 0.4,
+      "containers": 1
+    },
+    {
+      "at": 1786844053.8,
+      "mem_bytes": 905235660,
+      "cpu_percent": 0.46,
+      "containers": 1
+    },
+    {
+      "at": 1786844060.0,
+      "mem_bytes": 905550233,
+      "cpu_percent": 0.47,
+      "containers": 1
+    },
+    {
+      "at": 1786844066.1,
+      "mem_bytes": 905864806,
+      "cpu_percent": 0.39,
+      "containers": 1
+    },
+    {
+      "at": 1786844072.3,
+      "mem_bytes": 906074521,
+      "cpu_percent": 0.43,
+      "containers": 1
+    },
+    {
+      "at": 1786844078.4,
+      "mem_bytes": 906493952,
+      "cpu_percent": 0.4,
+      "containers": 1
+    },
+    {
+      "at": 1786844084.6,
+      "mem_bytes": 906703667,
+      "cpu_percent": 0.47,
+      "containers": 1
+    },
+    {
+      "at": 1786844090.7,
+      "mem_bytes": 907018240,
+      "cpu_percent": 0.49,
+      "containers": 1
+    },
+    {
+      "at": 1786844096.9,
+      "mem_bytes": 907437670,
+      "cpu_percent": 0.46,
+      "containers": 1
+    },
+    {
+      "at": 1786844103.0,
+      "mem_bytes": 907647385,
+      "cpu_percent": 0.42,
+      "containers": 1
+    },
+    {
+      "at": 1786844109.1,
+      "mem_bytes": 907857100,
+      "cpu_percent": 0.42,
+      "containers": 1
+    },
+    {
+      "at": 1786844115.3,
+      "mem_bytes": 908171673,
+      "cpu_percent": 0.41,
+      "containers": 1
+    },
+    {
+      "at": 1786844121.4,
+      "mem_bytes": 908381388,
+      "cpu_percent": 0.41,
+      "containers": 1
+    },
+    {
+      "at": 1786844127.5,
+      "mem_bytes": 908591104,
+      "cpu_percent": 0.4,
+      "containers": 1
+    },
+    {
+      "at": 1786844133.7,
+      "mem_bytes": 908905676,
+      "cpu_percent": 0.96,
+      "containers": 1
+    },
+    {
+      "at": 1786844139.8,
+      "mem_bytes": 909220249,
+      "cpu_percent": 0.4,
+      "containers": 1
+    },
+    {
+      "at": 1786844146.0,
+      "mem_bytes": 913204838,
+      "cpu_percent": 9.84,
+      "containers": 1
+    },
+    {
+      "at": 1786844152.1,
+      "mem_bytes": 913099980,
+      "cpu_percent": 0.4,
+      "containers": 1
+    },
+    {
+      "at": 1786844158.2,
+      "mem_bytes": 913099980,
+      "cpu_percent": 0.4,
+      "containers": 1
+    },
+    {
+      "at": 1786844164.3,
+      "mem_bytes": 926102323,
+      "cpu_percent": 21.3,
+      "containers": 1
+    },
+    {
+      "at": 1786844170.7,
+      "mem_bytes": 930820915,
+      "cpu_percent": 0.31,
+      "containers": 1
+    },
+    {
+      "at": 1786844177.1,
+      "mem_bytes": 930820915,
+      "cpu_percent": 0.3,
+      "containers": 1
+    },
+    {
+      "at": 1786844183.2,
+      "mem_bytes": 930925772,
+      "cpu_percent": 0.39,
+      "containers": 1
+    },
+    {
+      "at": 1786844189.4,
+      "mem_bytes": 931240345,
+      "cpu_percent": 0.48,
+      "containers": 1
+    },
+    {
+      "at": 1786844195.5,
+      "mem_bytes": 931554918,
+      "cpu_percent": 0.47,
+      "containers": 1
+    },
+    {
+      "at": 1786844201.7,
+      "mem_bytes": 931764633,
+      "cpu_percent": 0.41,
+      "containers": 1
+    },
+    {
+      "at": 1786844207.8,
+      "mem_bytes": 932079206,
+      "cpu_percent": 0.48,
+      "containers": 1
+    },
+    {
+      "at": 1786844214.0,
+      "mem_bytes": 932498636,
+      "cpu_percent": 0.43,
+      "containers": 1
+    },
+    {
+      "at": 1786844220.1,
+      "mem_bytes": 932813209,
+      "cpu_percent": 0.42,
+      "containers": 1
+    },
+    {
+      "at": 1786844226.2,
+      "mem_bytes": 933022924,
+      "cpu_percent": 0.52,
+      "containers": 1
+    },
+    {
+      "at": 1786844232.4,
+      "mem_bytes": 933337497,
+      "cpu_percent": 0.41,
+      "containers": 1
+    },
+    {
+      "at": 1786844238.5,
+      "mem_bytes": 933547212,
+      "cpu_percent": 0.41,
+      "containers": 1
+    },
+    {
+      "at": 1786844244.7,
+      "mem_bytes": 933966643,
+      "cpu_percent": 0.39,
+      "containers": 1
+    },
+    {
+      "at": 1786844250.8,
+      "mem_bytes": 934281216,
+      "cpu_percent": 0.46,
+      "containers": 1
+    },
+    {
+      "at": 1786844257.0,
+      "mem_bytes": 934490931,
+      "cpu_percent": 0.41,
+      "containers": 1
+    },
+    {
+      "at": 1786844263.1,
+      "mem_bytes": 934805504,
+      "cpu_percent": 0.42,
+      "containers": 1
+    },
+    {
+      "at": 1786844269.3,
+      "mem_bytes": 935120076,
+      "cpu_percent": 0.97,
+      "containers": 1
+    },
+    {
+      "at": 1786844275.4,
+      "mem_bytes": 935539507,
+      "cpu_percent": 0.47,
+      "containers": 1
+    },
+    {
+      "at": 1786844281.6,
+      "mem_bytes": 935644364,
+      "cpu_percent": 0.4,
+      "containers": 1
+    },
+    {
+      "at": 1786844287.7,
+      "mem_bytes": 935958937,
+      "cpu_percent": 0.4,
+      "containers": 1
+    },
+    {
+      "at": 1786844293.9,
+      "mem_bytes": 936273510,
+      "cpu_percent": 0.47,
+      "containers": 1
+    },
+    {
+      "at": 1786844300.0,
+      "mem_bytes": 936483225,
+      "cpu_percent": 0.45,
+      "containers": 1
+    },
+    {
+      "at": 1786844306.1,
+      "mem_bytes": 936692940,
+      "cpu_percent": 0.45,
+      "containers": 1
+    },
+    {
+      "at": 1786844312.3,
+      "mem_bytes": 941411532,
+      "cpu_percent": 0.48,
+      "containers": 1
+    },
+    {
+      "at": 1786844318.7,
+      "mem_bytes": 957245030,
+      "cpu_percent": 0.31,
+      "containers": 1
+    },
+    {
+      "at": 1786844325.1,
+      "mem_bytes": 949904998,
+      "cpu_percent": 0.3,
+      "containers": 1
+    },
+    {
+      "at": 1786844331.5,
+      "mem_bytes": 949904998,
+      "cpu_percent": 0.31,
+      "containers": 1
+    },
+    {
+      "at": 1786844337.7,
+      "mem_bytes": 949904998,
+      "cpu_percent": 0.46,
+      "containers": 1
+    },
+    {
+      "at": 1786844343.8,
+      "mem_bytes": 949800140,
+      "cpu_percent": 0.45,
+      "containers": 1
+    },
+    {
+      "at": 1786844349.9,
+      "mem_bytes": 949800140,
+      "cpu_percent": 0.4,
+      "containers": 1
+    },
+    {
+      "at": 1786844356.1,
+      "mem_bytes": 949800140,
+      "cpu_percent": 0.46,
+      "containers": 1
+    },
+    {
+      "at": 1786844362.2,
+      "mem_bytes": 949695283,
+      "cpu_percent": 0.47,
+      "containers": 1
+    },
+    {
+      "at": 1786844368.4,
+      "mem_bytes": 949695283,
+      "cpu_percent": 0.44,
+      "containers": 1
+    },
+    {
+      "at": 1786844374.5,
+      "mem_bytes": 949800140,
+      "cpu_percent": 0.45,
+      "containers": 1
+    },
+    {
+      "at": 1786844380.7,
+      "mem_bytes": 949695283,
+      "cpu_percent": 0.39,
+      "containers": 1
+    },
+    {
+      "at": 1786844386.8,
+      "mem_bytes": 949590425,
+      "cpu_percent": 9.55,
+      "containers": 1
+    },
+    {
+      "at": 1786844393.0,
+      "mem_bytes": 949485568,
+      "cpu_percent": 0.42,
+      "containers": 1
+    },
+    {
+      "at": 1786844399.1,
+      "mem_bytes": 949485568,
+      "cpu_percent": 0.51,
+      "containers": 1
+    },
+    {
+      "at": 1786844405.2,
+      "mem_bytes": 949590425,
+      "cpu_percent": 0.4,
+      "containers": 1
+    },
+    {
+      "at": 1786844411.4,
+      "mem_bytes": 949380710,
+      "cpu_percent": 0.47,
+      "containers": 1
+    },
+    {
+      "at": 1786844417.5,
+      "mem_bytes": 949380710,
+      "cpu_percent": 9.36,
+      "containers": 1
+    },
+    {
+      "at": 1786844423.7,
+      "mem_bytes": 949380710,
+      "cpu_percent": 0.4,
+      "containers": 1
+    },
+    {
+      "at": 1786844429.8,
+      "mem_bytes": 949275852,
+      "cpu_percent": 0.94,
+      "containers": 1
+    },
+    {
+      "at": 1786844436.0,
+      "mem_bytes": 949275852,
+      "cpu_percent": 0.43,
+      "containers": 1
+    },
+    {
+      "at": 1786844442.1,
+      "mem_bytes": 949170995,
+      "cpu_percent": 1.02,
+      "containers": 1
+    },
+    {
+      "at": 1786844448.2,
+      "mem_bytes": 949380710,
+      "cpu_percent": 0.42,
+      "containers": 1
+    },
+    {
+      "at": 1786844454.4,
+      "mem_bytes": 949695283,
+      "cpu_percent": 0.41,
+      "containers": 1
+    },
+    {
+      "at": 1786844460.5,
+      "mem_bytes": 949695283,
+      "cpu_percent": 0.42,
+      "containers": 1
+    },
+    {
+      "at": 1786844466.7,
+      "mem_bytes": 949695283,
+      "cpu_percent": 0.33,
+      "containers": 1
+    },
+    {
+      "at": 1786844472.8,
+      "mem_bytes": 949695283,
+      "cpu_percent": 0.39,
+      "containers": 1
+    },
+    {
+      "at": 1786844479.0,
+      "mem_bytes": 949590425,
+      "cpu_percent": 0.46,
+      "containers": 1
+    },
+    {
+      "at": 1786844485.1,
+      "mem_bytes": 948541849,
+      "cpu_percent": 0.45,
+      "containers": 1
+    },
+    {
+      "at": 1786844491.2,
+      "mem_bytes": 948541849,
+      "cpu_percent": 0.38,
+      "containers": 1
+    },
+    {
+      "at": 1786844497.4,
+      "mem_bytes": 948436992,
+      "cpu_percent": 0.47,
+      "containers": 1
+    },
+    {
+      "at": 1786844503.5,
+      "mem_bytes": 948436992,
+      "cpu_percent": 0.48,
+      "containers": 1
+    },
+    {
+      "at": 1786844509.6,
+      "mem_bytes": 950324428,
+      "cpu_percent": 13.01,
+      "containers": 1
+    },
+    {
+      "at": 1786844515.7,
+      "mem_bytes": 950534144,
+      "cpu_percent": 0.21,
+      "containers": 1
+    },
+    {
+      "at": 1786844521.8,
+      "mem_bytes": 950534144,
+      "cpu_percent": 0.2,
+      "containers": 1
+    },
+    {
+      "at": 1786844527.9,
+      "mem_bytes": 950534144,
+      "cpu_percent": 0.2,
+      "containers": 1
+    },
+    {
+      "at": 1786844534.0,
+      "mem_bytes": 950429286,
+      "cpu_percent": 4.08,
+      "containers": 1
+    }
+  ]
+}

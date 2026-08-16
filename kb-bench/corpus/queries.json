@@ -1,0 +1,388 @@
+[
+  {
+    "query_id": "q0004",
+    "question": "What is the recall score of the expanded judge on the grouped-validation questions?",
+    "kind": "factual",
+    "doc_ids": [
+      "arxiv-2608.13237v1"
+    ],
+    "accepted": [
+      "0.1205"
+    ],
+    "deterministic": true,
+    "note": "high-precision decimal"
+  },
+  {
+    "query_id": "q0005",
+    "question": "What is the average precision (AP) of the expanded judge on the 100 grouped-validation questions at its frozen threshold?",
+    "kind": "factual",
+    "doc_ids": [
+      "arxiv-2608.13237v1"
+    ],
+    "accepted": [
+      "0.5285"
+    ],
+    "deterministic": true,
+    "note": "high-precision decimal"
+  },
+  {
+    "query_id": "q0006",
+    "question": "What are the STOP precision and AP values for the expanded judge on grouped-validation questions?",
+    "kind": "multi_hop",
+    "doc_ids": [
+      "arxiv-2608.13237v1"
+    ],
+    "accepted": [
+      "0.1205",
+      "0.5285"
+    ],
+    "deterministic": true,
+    "note": "both facts must appear in the retrieved context"
+  },
+  {
+    "query_id": "q0016",
+    "question": "What was the public F1 score for the Gemma-4-E2B-it model?",
+    "kind": "factual",
+    "doc_ids": [
+      "arxiv-2608.13004v1"
+    ],
+    "accepted": [
+      "0.59634"
+    ],
+    "deterministic": true,
+    "note": "high-precision decimal"
+  },
+  {
+    "query_id": "q0017",
+    "question": "What was the private F1 score for the Gemma-4-E2B-it model?",
+    "kind": "factual",
+    "doc_ids": [
+      "arxiv-2608.13004v1"
+    ],
+    "accepted": [
+      "0.60925"
+    ],
+    "deterministic": true,
+    "note": "high-precision decimal"
+  },
+  {
+    "query_id": "q0018",
+    "question": "What were the public and private F1 scores for the Gemma-4-E2B-it model?",
+    "kind": "multi_hop",
+    "doc_ids": [
+      "arxiv-2608.13004v1"
+    ],
+    "accepted": [
+      "0.59634",
+      "0.60925"
+    ],
+    "deterministic": true,
+    "note": "both facts must appear in the retrieved context"
+  },
+  {
+    "query_id": "q0031",
+    "question": "What is the arXiv identifier for the paper on retrieval-augmented generation for knowledge-intensive NLP tasks?",
+    "kind": "factual",
+    "doc_ids": [
+      "arxiv-2608.12820v1"
+    ],
+    "accepted": [
+      "2005.11401"
+    ],
+    "deterministic": true,
+    "note": "high-precision decimal"
+  },
+  {
+    "query_id": "q0032",
+    "question": "What is the arXiv identifier for the survey on retrieval-augmented generation for large language models?",
+    "kind": "factual",
+    "doc_ids": [
+      "arxiv-2608.12820v1"
+    ],
+    "accepted": [
+      "2312.10997"
+    ],
+    "deterministic": true,
+    "note": "high-precision decimal"
+  },
+  {
+    "query_id": "q0033",
+    "question": "What are the arXiv identifiers for the papers on retrieval-augmented generation?",
+    "kind": "multi_hop",
+    "doc_ids": [
+      "arxiv-2608.12820v1"
+    ],
+    "accepted": [
+      "2005.11401",
+      "2312.10997"
+    ],
+    "deterministic": true,
+    "note": "both facts must appear in the retrieved context"
+  },
+  {
+    "query_id": "q0056",
+    "question": "What is the DOI prefix for the medRxiv preprint by Mandke et al.?",
+    "kind": "factual",
+    "doc_ids": [
+      "arxiv-2608.12138v1"
+    ],
+    "accepted": [
+      "10.64898"
+    ],
+    "deterministic": true,
+    "note": "high-precision decimal"
+  },
+  {
+    "query_id": "q0057",
+    "question": "What is the DOI suffix for the medRxiv preprint by Mandke et al. comparing VITA and ChatGPT?",
+    "kind": "factual",
+    "doc_ids": [
+      "arxiv-2608.12138v1"
+    ],
+    "accepted": [
+      "30.26351194"
+    ],
+    "deterministic": true,
+    "note": "high-precision decimal"
+  },
+  {
+    "query_id": "q0058",
+    "question": "What is the DOI for the medRxiv preprint comparing VITA and ChatGPT in India and Bangladesh?",
+    "kind": "multi_hop",
+    "doc_ids": [
+      "arxiv-2608.12138v1"
+    ],
+    "accepted": [
+      "10.64898",
+      "30.26351194"
+    ],
+    "deterministic": true,
+    "note": "both facts must appear in the retrieved context"
+  },
+  {
+    "query_id": "q0065",
+    "question": "What is the arXiv identifier for the paper \"Sparse meets dense: A hybrid approach to enhance scientific document retrieval\"?",
+    "kind": "factual",
+    "doc_ids": [
+      "arxiv-2608.11973v2"
+    ],
+    "accepted": [
+      "2401.04055"
+    ],
+    "deterministic": true,
+    "note": "high-precision decimal"
+  },
+  {
+    "query_id": "q0066",
+    "question": "What is the arXiv ID of the paper on Generative Representational Instruction Tuning?",
+    "kind": "factual",
+    "doc_ids": [
+      "arxiv-2608.11973v2"
+    ],
+    "accepted": [
+      "2402.09906"
+    ],
+    "deterministic": true,
+    "note": "high-precision decimal"
+  },
+  {
+    "query_id": "q0067",
+    "question": "What are the arXiv identifiers for the papers by Mandikal and Mooney, and by Muennighoff et al.?",
+    "kind": "multi_hop",
+    "doc_ids": [
+      "arxiv-2608.11973v2"
+    ],
+    "accepted": [
+      "2401.04055",
+      "2402.09906"
+    ],
+    "deterministic": true,
+    "note": "both facts must appear in the retrieved context"
+  },
+  {
+    "query_id": "q0074",
+    "question": "How many shares of common stock were issued and outstanding as of July 17, 2026?",
+    "kind": "factual",
+    "doc_ids": [
+      "sec-apple-10q-0"
+    ],
+    "accepted": [
+      "14,594,180,000"
+    ],
+    "deterministic": true,
+    "note": "long grouped figure, typically inside a table"
+  },
+  {
+    "query_id": "q0075",
+    "question": "How many shares of common stock are authorized?",
+    "kind": "factual",
+    "doc_ids": [
+      "sec-apple-10q-0"
+    ],
+    "accepted": [
+      "50,400,000"
+    ],
+    "deterministic": true,
+    "note": "long grouped figure, typically inside a table"
+  },
+  {
+    "query_id": "q0076",
+    "question": "How many shares of common stock were issued and outstanding as of July 17, 2026?",
+    "kind": "multi_hop",
+    "doc_ids": [
+      "sec-apple-10q-0"
+    ],
+    "accepted": [
+      "14,594,180,000",
+      "50,400,000"
+    ],
+    "deterministic": true,
+    "note": "both facts must appear in the retrieved context"
+  },
+  {
+    "query_id": "q0077",
+    "question": "How many shares of common stock were issued and outstanding as of April 17, 2026?",
+    "kind": "factual",
+    "doc_ids": [
+      "sec-apple-10q-1"
+    ],
+    "accepted": [
+      "14,687,356,000"
+    ],
+    "deterministic": true,
+    "note": "long grouped figure, typically inside a table"
+  },
+  {
+    "query_id": "q0078",
+    "question": "How many shares of common stock are authorized?",
+    "kind": "factual",
+    "doc_ids": [
+      "sec-apple-10q-1"
+    ],
+    "accepted": [
+      "50,400,000"
+    ],
+    "deterministic": true,
+    "note": "long grouped figure, typically inside a table"
+  },
+  {
+    "query_id": "q0079",
+    "question": "How many shares of common stock were issued and outstanding as of April 17, 2026?",
+    "kind": "multi_hop",
+    "doc_ids": [
+      "sec-apple-10q-1"
+    ],
+    "accepted": [
+      "14,687,356,000",
+      "50,400,000"
+    ],
+    "deterministic": true,
+    "note": "both facts must appear in the retrieved context"
+  },
+  {
+    "query_id": "q0089",
+    "question": "How many shares of common stock were outstanding as of April 22, 2026?",
+    "kind": "factual",
+    "doc_ids": [
+      "sec-amazon-10q-1"
+    ],
+    "accepted": [
+      "10,757,109,436"
+    ],
+    "deterministic": true,
+    "note": "long grouped figure, typically inside a table"
+  },
+  {
+    "query_id": "q0090",
+    "question": "What U.S. Patent number did the complaint allege Alexa Voice Software and Alexa enabled devices infringe?",
+    "kind": "factual",
+    "doc_ids": [
+      "sec-amazon-10q-1"
+    ],
+    "accepted": [
+      "7,177,798"
+    ],
+    "deterministic": true,
+    "note": "long grouped figure, typically inside a table"
+  },
+  {
+    "query_id": "q0091",
+    "question": "How many shares of common stock were outstanding as of April 22, 2026?",
+    "kind": "multi_hop",
+    "doc_ids": [
+      "sec-amazon-10q-1"
+    ],
+    "accepted": [
+      "10,757,109,436",
+      "7,177,798"
+    ],
+    "deterministic": true,
+    "note": "both facts must appear in the retrieved context"
+  },
+  {
+    "query_id": "q0110",
+    "question": "How many shares of common stock were outstanding as of May 27, 2026?",
+    "kind": "factual",
+    "doc_ids": [
+      "sec-walmart-10q-0"
+    ],
+    "accepted": [
+      "7,958,079,155"
+    ],
+    "deterministic": true,
+    "note": "long grouped figure, typically inside a table"
+  },
+  {
+    "query_id": "q0111",
+    "question": "What is the total value of common stock Mr. Bartlett is scheduled to sell under his trading plan?",
+    "kind": "factual",
+    "doc_ids": [
+      "sec-walmart-10q-0"
+    ],
+    "accepted": [
+      "15,000,000"
+    ],
+    "deterministic": true,
+    "note": "long grouped figure, typically inside a table"
+  },
+  {
+    "query_id": "q0112",
+    "question": "How many shares of common stock were outstanding as of May 27, 2026?",
+    "kind": "multi_hop",
+    "doc_ids": [
+      "sec-walmart-10q-0"
+    ],
+    "accepted": [
+      "7,958,079,155",
+      "15,000,000"
+    ],
+    "deterministic": true,
+    "note": "both facts must appear in the retrieved context"
+  },
+  {
+    "query_id": "q0119",
+    "question": "What regulation section is cited for filing this form?",
+    "kind": "factual",
+    "doc_ids": [
+      "irs-f1040"
+    ],
+    "accepted": [
+      "301.9100"
+    ],
+    "deterministic": true,
+    "note": "high-precision decimal"
+  },
+  {
+    "query_id": "q0123",
+    "question": "What regulation section specifies that a foreign person should not use Form W-9?",
+    "kind": "factual",
+    "doc_ids": [
+      "irs-fw9"
+    ],
+    "accepted": [
+      "1.1441"
+    ],
+    "deterministic": true,
+    "note": "high-precision decimal"
+  }
+]

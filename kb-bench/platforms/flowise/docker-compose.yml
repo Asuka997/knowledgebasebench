@@ -1,0 +1,58 @@
+# Flowise 3.0.6
+#
+# Pinned one release behind current on purpose. The published 3.1.4 image — also
+# tagged `latest` at time of testing — does not start at all: a clean container
+# run with the project's own quickstart command, no volumes and no custom
+# configuration, crashes during startup with
+# `TypeError: this.db.exec is not a function` and never serves a request.
+# 3.0.6 and 2.2.8 both start normally, so 3.0.6 is measured and the failure of
+# the current release is reported as its own finding.
+#
+# Storage paths are left at their defaults: the published image runs as a
+# non-root user, so pointing them at /root — as the upstream compose does —
+# fails on a permission error instead.
+
+name: flowise
+
+services:
+  flowise:
+    image: flowiseai/flowise:3.0.6
+    container_name: flowise
+    # The published image runs as a non-root user but its own compose file
+    # writes to /root, so a mounted volume is unwritable either way. Running as
+    # root matches what upstream assumes and is what makes the container start.
+    user: "0:0"
+    ports:
+      - "3100:3000"
+    environment:
+      PORT: "3000"
+      DISABLE_FLOWISE_TELEMETRY: "true"
+      # Open-source Flowise gates its API behind HTTP basic auth configured
+      # through these two variables; the account register/login routes belong to
+      # the enterprise identity flow and reject a self-service signup.
+      # Throwaway credentials for a disposable instance. Override with
+      # KBBENCH_ACCOUNT_PASSWORD in the environment if this host is reachable.
+      FLOWISE_USERNAME: kbbench
+      FLOWISE_PASSWORD: ${KBBENCH_ACCOUNT_PASSWORD:-kbbench-throwaway-pw}
+      DATABASE_TYPE: sqlite
+      DATABASE_PATH: /opt/flowise/.flowise
+      SECRETKEY_PATH: /opt/flowise/.flowise
+      LOG_PATH: /opt/flowise/.flowise/logs
+      BLOB_STORAGE_PATH: /opt/flowise/.flowise/storage
+      JWT_AUTH_TOKEN_SECRET: kbbench-jwt-auth-secret-value-32chars
+      JWT_REFRESH_TOKEN_SECRET: kbbench-jwt-refresh-secret-32chars
+      EXPRESS_SESSION_SECRET: kbbench-express-session-secret
+    volumes:
+      - flowise-data:/opt/flowise/.flowise
+    restart: unless-stopped
+    networks:
+      - default
+      - kbbench
+
+volumes:
+  flowise-data:
+
+networks:
+  kbbench:
+    external: true
+    name: kbbench

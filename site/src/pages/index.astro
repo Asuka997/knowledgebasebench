@@ -1,0 +1,198 @@
+---
+import Base from '../layouts/Base.astro';
+import summary from '../data/summary.json';
+
+// The ranking is computed here from the measured figures rather than typed in,
+// so the page cannot drift from the data file it claims to be based on. Weights
+// are stated in full on the methodology page and repeated in the table header.
+const WEIGHTS = {
+  setup: 0.20,
+  parsing: 0.20,
+  retrieval: 0.15,
+  workflow: 0.15,
+  footprint: 0.10,
+  ecosystem: 0.10,
+  licence: 0.10,
+};
+
+const measured = summary.platforms.filter((p) => p.measured);
+
+const best = (key, invert = false) => {
+  const values = measured.map((p) => p[key]).filter((v) => v != null);
+  if (!values.length) return null;
+  return invert ? Math.min(...values) : Math.max(...values);
+};
+
+const norm = (value, key, invert = false) => {
+  if (value == null) return 0;
+  const target = best(key, invert);
+  if (target == null || target === 0) return 0;
+  return invert ? target / value : value / target;
+};
+
+const scored = measured
+  .map((p) => ({
+    ...p,
+    score:
+      WEIGHTS.setup * norm(p.seconds_to_ready, 'seconds_to_ready', true) +
+      WEIGHTS.parsing * (p.parsing_rate ?? 0) +
+      WEIGHTS.retrieval * (p.retrieval_rate ?? 0) +
+      WEIGHTS.footprint * norm(p.peak_mem_mb ?? p.idle_mem_mb, 'peak_mem_mb', true),
+  }))
+  .sort((a, b) => b.score - a.score);
+
+const unmeasured = summary.platforms.filter((p) => !p.measured);
+
+const pct = (v) => (v == null ? null : `${Math.round(v * 100)}%`);
+const num = (v, digits = 0) =>
+  v == null ? null : v.toLocaleString('en', { maximumFractionDigits: digits });
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: 'Self-hosted AI knowledge base platform benchmark',
+  description:
+    'Deployment, parsing fidelity and retrieval accuracy measured across self-hosted AI knowledge base platforms.',
+  license: 'https://opensource.org/licenses/MIT',
+  creator: { '@type': 'Organization', name: 'kb-bench' },
+  variableMeasured: [
+    'time to first served request',
+    'container count',
+    'peak memory during ingestion',
+    'probe marker survival rate',
+    'retrieval accuracy',
+  ],
+};
+---
+
+<Base
+  title="Self-hosted AI knowledge base platforms, measured"
+  description="Six self-hosted AI knowledge base platforms deployed, fed the same documents and asked the same questions. Deterministic scoring, raw data published."
+  testedOn={new Date(summary.tested_on ?? Date.now())}
+  lastReviewed={new Date(summary.tested_on ?? Date.now())}
+  rawData="/benchmark/"
+  schema={schema}
+>
+  <h1>We deployed every one of them and measured it</h1>
+
+  <p class="lede">
+    Six self-hosted AI knowledge base platforms, installed on a clean host from
+    their own published images, pointed at the same embedding model, fed the
+    same {summary.corpus.documents} public documents and asked the same
+    {summary.corpus.queries} questions.
+  </p>
+
+  <div class="tldr">
+    <h2>What the run found</h2>
+    <p>
+      No language model scored anything here. Parsing is measured by planting
+      facts in the source documents and checking whether they survive into the
+      chunks each platform stored; retrieval is measured by whether the
+      platform's own search returns the passage containing the answer. Both are
+      string comparisons anyone can recompute from
+      <a href="/benchmark/">the raw data</a>.
+    </p>
+  </div>
+
+  <h2>Ranking</h2>
+  <p>
+    Weighted as follows: setup {Math.round(WEIGHTS.setup * 100)}%, parsing
+    fidelity {Math.round(WEIGHTS.parsing * 100)}%, retrieval
+    {Math.round(WEIGHTS.retrieval * 100)}%, footprint
+    {Math.round(WEIGHTS.footprint * 100)}%, with workflow, ecosystem and licence
+    assessed separately on the <a href="/methodology/">methodology</a> page.
+    The weighting is a judgement; the inputs are not.
+  </p>
+
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>Version</th>
+          <th>Ready</th>
+          <th>Containers</th>
+          <th>Peak memory</th>
+          <th>Parsing</th>
+          <th>Retrieval</th>
+          <th>p50 latency</th>
+        </tr>
+      </thead>
+      <tbody>
+        {scored.map((p) => (
+          <tr>
+            <td><a href={`/platforms/${p.platform}/`}>{p.platform}</a></td>
+            <td class="num">{p.version}</td>
+            <td class="num">{num(p.seconds_to_ready)} s</td>
+            <td class="num">{num(p.containers)}</td>
+            <td class="num">{num(p.peak_mem_mb ?? p.idle_mem_mb)} MB</td>
+            <td class={`num${p.parsing_exact ? '' : ' approx'}${p.partial_corpus ? ' partial' : ''}`}>
+              {pct(p.parsing_rate) ?? '—'}
+            </td>
+            <td class={`num${p.partial_corpus ? ' partial' : ''}`}>
+              {pct(p.retrieval_rate) ?? '—'}
+            </td>
+            <td class="num">{num(p.latency_p50_ms)} ms</td>
+          </tr>
+        ))}
+        {unmeasured.map((p) => (
+          <tr>
+            <td><a href={`/platforms/${p.platform}/`}>{p.platform}</a></td>
+            <td class="num">{p.version}</td>
+            <td class="num">{num(p.seconds_to_ready) ?? '—'} s</td>
+            <td class="num">{num(p.containers) ?? '—'}</td>
+            <td class="num">{num(p.idle_mem_mb) ?? '—'} MB</td>
+            <td class="unavailable" colspan="3">Not measurable — see profile</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    A tilde marks a figure the platform's API cannot report exactly. Two
+    products expose no way to list a document's stored chunks, so their parsing
+    score is approximated by exhaustive retrieval and can only under-report —
+    a missing marker there means <em>not observed</em>, not <em>dropped</em>.
+  </p>
+  <p>
+    An asterisk marks a rate computed over only part of the corpus, and it is
+    the more important of the two marks. A platform that failed to ingest the
+    hard documents will score well on the easy ones it kept: the highest
+    parsing figure in this table belongs to the platform that ingested the
+    fewest documents. Read the parsing and retrieval columns against the
+    ingestion column, never on their own.
+  </p>
+
+  <h2>What we publish that vendor comparisons do not</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Deployment reality</h3>
+      <p>
+        Which official compose files start unmodified, which need editing first,
+        and which do not start at all.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Per-container memory</h3>
+      <p>
+        Sampled every five seconds during ingestion, not read off a
+        requirements page.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Every failure</h3>
+      <p>
+        Documents that would not ingest and queries that errored are in the raw
+        data, not quietly excluded from the averages.
+      </p>
+    </div>
+    <div class="card">
+      <h3>The harness itself</h3>
+      <p>
+        Open source. Clone it, run it on your own hardware, and contradict us
+        with numbers.
+      </p>
+    </div>
+  </div>
+</Base>

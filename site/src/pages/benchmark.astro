@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import summary from '../data/summary.json';
+
+// The raw-data page exists so a claim on this site can be checked without
+// taking anyone's word for it. It links files, it does not summarise them.
+const files = [
+  { name: 'summary.csv', what: 'The comparison table, one row per platform' },
+  { name: 'summary.json', what: 'The same figures with corpus metadata attached' },
+  { name: 'manifest.json', what: 'Every corpus document, its source URL and its planted facts' },
+  { name: 'manifest.full.json', what: 'The corpus before the size cap was applied' },
+  { name: 'queries.json', what: 'Every question and the exact string that answers it' },
+];
+
+const perPlatform = summary.platforms.map((p) => p.platform);
+---
+
+<Base
+  title="Raw benchmark data"
+  description="Every per-document and per-query result behind the comparison, published so the numbers can be recomputed or contradicted."
+  testedOn={new Date(summary.tested_on ?? Date.now())}
+  lastReviewed={new Date(summary.tested_on ?? Date.now())}
+>
+  <h1>Raw data</h1>
+
+  <p class="lede">
+    Everything the run produced, at the level it was produced. Aggregates on the
+    rest of the site are computed from these files, not stored, so any figure
+    here can be recomputed — or shown to be wrong.
+  </p>
+
+  <div class="tldr">
+    <h2>What is in here</h2>
+    <p>
+      Per-document ingestion outcomes including failures, per-fact parsing
+      results, per-query retrieval results, resource samples taken every five
+      seconds during ingestion, and the corpus manifest listing every source
+      URL. {summary.corpus.documents} documents, {summary.corpus.queries}
+      questions.
+    </p>
+  </div>
+
+  <h2>Summary files</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>File</th><th>Contents</th></tr></thead>
+      <tbody>
+        {files.map((f) => (
+          <tr>
+            <td><a href={`/data/${f.name}`}>{f.name}</a></td>
+            <td>{f.what}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Per-platform results</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Platform</th><th>Deployment</th><th>Run</th></tr></thead>
+      <tbody>
+        {perPlatform.map((name) => (
+          <tr>
+            <td>{name}</td>
+            <td><a href={`/data/${name}-deploy.json`}>{name}-deploy.json</a></td>
+            <td><a href={`/data/${name}-run.json`}>{name}-run.json</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Reading the run files</h2>
+  <ul>
+    <li>
+      <code>documents[]</code> — one row per corpus document, with
+      <code>ingested</code>, the chunk count, elapsed seconds, and the error if
+      it failed. Failures are present rather than filtered out.
+    </li>
+    <li>
+      <code>parsing[]</code> — per document, which planted facts were
+      <code>found</code> and which were <code>missed</code>.
+    </li>
+    <li>
+      <code>retrieval[]</code> — per question, whether every accepted fact
+      appeared in the retrieved context.
+    </li>
+    <li>
+      <code>resource_samples[]</code> — memory and CPU across the stack,
+      sampled every five seconds for the length of the run.
+    </li>
+    <li>
+      <code>chunks_are_exact</code> — false when the platform exposes no
+      chunk-listing API and parsing had to be approximated by retrieval.
+    </li>
+  </ul>
+
+  <h2>Rerunning it yourself</h2>
+  <p>
+    The harness is on <a href="https://github.com/Asuka997/knowledgebasebench">GitHub</a>
+    under MIT. It rebuilds the corpus from the same public endpoints, so a fresh
+    run on your own hardware is comparable to this one. If your numbers differ
+    from ours, we would like the issue.
+  </p>
+</Base>

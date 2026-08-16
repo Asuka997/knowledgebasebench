@@ -1,0 +1,35 @@
+# AnythingLLM v1.16.0
+#
+# Authored by the harness rather than taken from upstream: the repository's
+# compose file builds the image from source and bind-mounts directories from a
+# checked-out working tree, whereas the project's own quickstart is a single
+# `docker run` against a published image. This file mirrors that quickstart so
+# the measurement reflects the path users actually take.
+
+name: anythingllm
+
+services:
+  anythingllm:
+    image: mintplexlabs/anythingllm:1.16.0
+    container_name: anythingllm
+    ports:
+      - "3001:3001"
+    cap_add:
+      - SYS_ADMIN
+    environment:
+      STORAGE_DIR: /app/server/storage
+      DISABLE_TELEMETRY: "true"
+    volumes:
+      - anythingllm-storage:/app/server/storage
+    restart: unless-stopped
+    networks:
+      - default
+      - kbbench
+
+volumes:
+  anythingllm-storage:
+
+networks:
+  kbbench:
+    external: true
+    name: kbbench

@@ -1,0 +1,17 @@
+{
+  "platform": "anythingllm",
+  "seconds_to_ready": 146,
+  "running_containers": 1,
+  "declared_services": 1,
+  "idle_mem_mb": 258.1,
+  "images": [
+    "mintplexlabs/anythingllm:1.16.0"
+  ],
+  "per_container": [
+    {
+      "name": "anythingllm",
+      "mem": "258.1MiB",
+      "cpu": "0.01%"
+    }
+  ]
+}

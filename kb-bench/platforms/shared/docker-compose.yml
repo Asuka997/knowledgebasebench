@@ -1,0 +1,42 @@
+# Shared services used by every platform under test.
+#
+# Embeddings run locally through Ollama so that retrieval differences reflect
+# each platform's own chunking and ranking strategy rather than a difference in
+# the embedding model. Ollama is used rather than a raw inference server because
+# all six platforms ship first-class Ollama support, which keeps per-platform
+# configuration minimal and keeps the setup reproducible by anyone.
+#
+# Chat completion is NOT served here: generation stays on a hosted API because
+# CPU-only generation is far too slow for the full query matrix.
+
+name: kbbench-shared
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: kbbench-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+    environment:
+      OLLAMA_HOST: 0.0.0.0
+      OLLAMA_KEEP_ALIVE: 24h
+      OLLAMA_NUM_PARALLEL: "4"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    networks:
+      - kbbench
+
+volumes:
+  ollama-models:
+
+networks:
+  kbbench:
+    name: kbbench
+    driver: bridge

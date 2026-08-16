@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+import summary from '../../data/summary.json';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('comparisons');
+  return entries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+const d = entry.data;
+
+const find = (name) => summary.platforms.find((p) => p.platform === name) ?? {};
+const a = find(d.a);
+const b = find(d.b);
+
+const pct = (v) => (v == null ? '—' : `${Math.round(v * 100)}%`);
+const num = (v, unit = '') => (v == null ? '—' : `${v.toLocaleString('en')}${unit}`);
+
+// A row is only worth showing if it separates the two. Lower-is-better rows are
+// marked so the winner is computed rather than asserted.
+const rows = [
+  { label: 'Time to first served request', key: 'seconds_to_ready', unit: ' s', lower: true },
+  { label: 'Containers', key: 'containers', unit: '', lower: true },
+  { label: 'Peak memory during ingestion', key: 'peak_mem_mb', unit: ' MB', lower: true },
+  { label: 'Parsing fidelity', key: 'parsing_rate', pct: true },
+  { label: 'Retrieval accuracy', key: 'retrieval_rate', pct: true },
+  { label: 'Retrieval latency (p50)', key: 'latency_p50_ms', unit: ' ms', lower: true },
+];
+
+const winner = (row) => {
+  const av = a[row.key];
+  const bv = b[row.key];
+  if (av == null || bv == null || av === bv) return null;
+  const aWins = row.lower ? av < bv : av > bv;
+  return aWins ? d.a : d.b;
+};
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: `Should I use ${d.a} or ${d.b}?`,
+      acceptedAnswer: { '@type': 'Answer', text: d.verdict },
+    },
+  ],
+};
+---
+
+<Base
+  title={`${d.a} vs ${d.b}`}
+  description={d.description}
+  testedOn={d.testedOn}
+  lastReviewed={d.lastReviewed}
+  rawData={d.rawData}
+  schema={schema}
+>
+  <h1>{d.a} vs {d.b}</h1>
+
+  <div class="tldr">
+    <h2>Short answer</h2>
+    <p>{d.verdict}</p>
+  </div>
+
+  <h2>Measured side by side</h2>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Measurement</th><th>{d.a}</th><th>{d.b}</th><th>Better</th></tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            <td>{row.label}</td>
+            <td class="num">{row.pct ? pct(a[row.key]) : num(a[row.key], row.unit)}</td>
+            <td class="num">{row.pct ? pct(b[row.key]) : num(b[row.key], row.unit)}</td>
+            <td>{winner(row) ?? <span class="unavailable">no meaningful difference</span>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Both were run on the same host against the same corpus with the same
+    embedding model, so these figures are directly comparable. Everything
+    behind them is in <a href="/benchmark/">the raw data</a>.
+  </p>
+
+  <h2>Pick {d.a} if</h2>
+  <ul>{d.pickA.map((s) => <li>{s}</li>)}</ul>
+
+  <h2>Pick {d.b} if</h2>
+  <ul>{d.pickB.map((s) => <li>{s}</li>)}</ul>
+
+  <Content />
+</Base>

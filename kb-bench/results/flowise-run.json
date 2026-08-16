@@ -1,0 +1,16 @@
+{
+  "platform": "flowise",
+  "version": "3.0.6",
+  "chunks_are_exact": true,
+  "unmeasurable_reason": "the open-source build exposes no way to obtain an API credential without using the browser UI: the document-store routes require an API key, the key-listing route requires one already, basic auth is rejected by the API routes, and the basic-auth endpoint returns success without a session the API accepts",
+  "fatal_error": "",
+  "documents": [],
+  "parsing": [],
+  "retrieval": [],
+  "latency_ms": {
+    "count": 0,
+    "p50": 0.0,
+    "p95": 0.0
+  },
+  "resource_samples": []
+}

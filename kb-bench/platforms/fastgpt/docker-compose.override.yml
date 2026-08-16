@@ -1,0 +1,31 @@
+# Benchmark overlay for FastGPT.
+#
+# The upstream compose file is used as published — the stack under test is what
+# a user actually gets from the official quickstart, including services that are
+# not needed for knowledge-base work. Trimming it would measure a deployment
+# nobody runs.
+#
+# This overlay makes two changes, neither of which alters how the platform
+# behaves:
+#   1. joins the containers that must reach the shared embedding service to the
+#      benchmark network;
+#   2. publishes the bundled model gateway's port so the harness can register
+#      model channels over HTTP instead of shelling into the container.
+
+services:
+  fastgpt-app:
+    networks:
+      - default
+      - kbbench
+
+  fastgpt-aiproxy:
+    ports:
+      - "3005:3000"
+    networks:
+      - default
+      - kbbench
+
+networks:
+  kbbench:
+    external: true
+    name: kbbench

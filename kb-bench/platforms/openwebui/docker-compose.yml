@@ -1,0 +1,39 @@
+# Open WebUI v0.11.0
+#
+# Authored by the harness. The upstream compose builds from a Dockerfile and
+# bundles its own Ollama; this pins the published image and points at the shared
+# embedding service instead, so every platform under test is measured against
+# the same model rather than a private copy.
+
+name: openwebui
+
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:v0.11.0
+    container_name: open-webui
+    ports:
+      - "3200:8080"
+    environment:
+      OLLAMA_BASE_URL: http://kbbench-ollama:11434
+      WEBUI_AUTH: "true"
+      ENABLE_SIGNUP: "true"
+      ANONYMIZED_TELEMETRY: "false"
+      DO_NOT_TRACK: "true"
+      SCARF_NO_ANALYTICS: "true"
+      RAG_EMBEDDING_ENGINE: ollama
+      RAG_EMBEDDING_MODEL: bge-m3
+      RAG_OLLAMA_BASE_URL: http://kbbench-ollama:11434
+    volumes:
+      - openwebui-data:/app/backend/data
+    restart: unless-stopped
+    networks:
+      - default
+      - kbbench
+
+volumes:
+  openwebui-data:
+
+networks:
+  kbbench:
+    external: true
+    name: kbbench

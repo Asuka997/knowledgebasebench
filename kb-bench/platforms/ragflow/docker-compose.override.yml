@@ -1,0 +1,20 @@
+# Benchmark overlay for RAGFlow.
+#
+# The upstream compose files are used as published. This overlay only joins the
+# application container to the benchmark network so it can reach the shared
+# embedding endpoint; it changes no service definitions and adds no ports.
+#
+# RAGFlow verifies a model endpoint at the moment the instance is registered,
+# so without this the registration fails outright rather than deferring the
+# error to first use.
+
+services:
+  ragflow-cpu:
+    networks:
+      - ragflow
+      - kbbench
+
+networks:
+  kbbench:
+    external: true
+    name: kbbench

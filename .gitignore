@@ -1,0 +1,15 @@
+# Internal operations document for a shared company server — not part of this
+# project and not ours to publish.
+Jasper*.md
+
+node_modules/
+dist/
+.astro/
+__pycache__/
+*.pyc
+
+# Credentials of any kind, in case one is ever written here by mistake.
+.env
+.env.secret
+*.pem
+*.key

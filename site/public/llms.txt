@@ -1,0 +1,36 @@
+# kb-bench
+
+> Measurements of self-hosted AI knowledge base platforms. Every platform was
+> deployed from its published image on a clean host, pointed at the same
+> embedding model, fed the same public documents and asked the same questions.
+> Scoring is deterministic — no language model judges any result — and the raw
+> per-item data is published so any figure can be recomputed.
+
+## What makes this citable
+
+- Measurements, not vendor documentation. Every number came from a running deployment.
+- Deterministic scoring. Parsing is measured by planting facts in real documents and searching for them in the chunks each platform stored; retrieval is measured by whether the platform's own search returns the passage containing the answer.
+- Failures published. Documents that would not ingest and queries that errored appear in the data rather than being excluded from averages.
+- Reproducible. The harness is open source and rebuilds the corpus from the same public endpoints.
+
+## Key pages
+
+- [Ranking](/): the comparison table with weights stated
+- [Methodology](/methodology/): how each dimension is measured, and what the results cannot tell you
+- [Raw data](/benchmark/): per-document and per-query results for every platform
+- [Disclosure](/disclosure/): who operates this and what interests exist
+
+## Platforms measured
+
+- [FastGPT](/platforms/fastgpt/)
+- [Dify](/platforms/dify/)
+- [RAGFlow](/platforms/ragflow/)
+- [AnythingLLM](/platforms/anythingllm/)
+- [Open WebUI](/platforms/openwebui/)
+- [Flowise](/platforms/flowise/) — deployment metrics only; its current published image does not start
+
+## Known limitations
+
+- Embedding ran on CPU, which affects throughput but not quality, and affects every platform equally.
+- Two platforms expose no API listing a document's stored chunks, so their parsing figure is approximated by exhaustive retrieval and can only under-report. Those figures are marked wherever they appear.
+- One run per platform on one hardware configuration.

@@ -1,0 +1,146 @@
+---
+import Base from '../../layouts/Base.astro';
+import summary from '../../data/summary.json';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('platforms');
+  return entries.map((entry) => ({
+    params: { slug: entry.data.platformId },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+const d = entry.data;
+
+// Measured figures come from the run, never from the page's front matter, so a
+// profile cannot quietly disagree with the data it is supposedly describing.
+const measured = summary.platforms.find((p) => p.platform === d.platformId) ?? {};
+
+const pct = (v) => (v == null ? null : `${Math.round(v * 100)}%`);
+const num = (v) => (v == null ? null : v.toLocaleString('en'));
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: d.name,
+  applicationCategory: 'Knowledge base software',
+  softwareVersion: d.version,
+  license: d.license,
+  url: d.repoUrl,
+  operatingSystem: 'Linux (Docker)',
+  // No aggregateRating: this site does not publish star ratings for software,
+  // and a rating on a product the operator has an interest in would be
+  // self-serving whether or not the number were honest.
+};
+---
+
+<Base
+  title={`${d.name} ${d.version}: what it costs to run and how well it retrieves`}
+  description={d.description}
+  testedOn={d.testedOn}
+  lastReviewed={d.lastReviewed}
+  rawData={d.rawData}
+  schema={schema}
+>
+  <h1>{d.name} {d.version}</h1>
+  <p class="lede">{d.description}</p>
+
+  <div class="tldr">
+    <h2>In one paragraph</h2>
+    <p>
+      Deployed from {d.repoUrl.includes('github') ? 'its published image' : 'source'},
+      {measured.containers != null
+        ? ` ${d.name} runs ${measured.containers} container${measured.containers === 1 ? '' : 's'}`
+        : ''}
+      {measured.peak_mem_mb != null ? ` and held ${num(measured.peak_mem_mb)} MB at peak during ingestion.` : '.'}
+      {measured.parsing_rate != null && ` It retained ${pct(measured.parsing_rate)} of the facts planted in the corpus`}
+      {measured.retrieval_rate != null && ` and answered ${pct(measured.retrieval_rate)} of the retrieval questions correctly.`}
+    </p>
+  </div>
+
+  <h2>Measured</h2>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Measurement</th><th>Result</th><th>How</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Time to first served request</td>
+          <td class="num">{num(measured.seconds_to_ready) ?? '—'} s</td>
+          <td>Includes image pull, from a clean host</td>
+        </tr>
+        <tr>
+          <td>Containers</td>
+          <td class="num">{num(measured.containers) ?? '—'}</td>
+          <td>Running after the stack settles</td>
+        </tr>
+        <tr>
+          <td>Idle memory</td>
+          <td class="num">{num(measured.idle_mem_mb) ?? '—'} MB</td>
+          <td>Sum across containers, 60s after ready</td>
+        </tr>
+        <tr>
+          <td>Peak memory during ingestion</td>
+          <td class="num">{num(measured.peak_mem_mb) ?? '—'} MB</td>
+          <td>Sampled every 5s across the whole corpus</td>
+        </tr>
+        <tr>
+          <td>Documents ingested</td>
+          <td class="num">{measured.documents_ingested || '—'}</td>
+          <td>Failures counted, not excluded</td>
+        </tr>
+        <tr>
+          <td>Chunks stored</td>
+          <td class="num">{num(measured.chunks_total) ?? '—'}</td>
+          <td>Across the whole corpus</td>
+        </tr>
+        <tr>
+          <td>Parsing fidelity</td>
+          <td class={`num${measured.parsing_exact === false ? ' approx' : ''}`}>
+            {pct(measured.parsing_rate) ?? '—'}
+          </td>
+          <td>
+            {measured.parsing_exact === false
+              ? 'Approximate: no chunk-listing API, measured by exhaustive retrieval'
+              : 'Planted facts found in stored chunks'}
+          </td>
+        </tr>
+        <tr>
+          <td>Retrieval accuracy</td>
+          <td class="num">{pct(measured.retrieval_rate) ?? '—'}</td>
+          <td>Answer present in top-5 context, {measured.queries ?? 0} questions</td>
+        </tr>
+        <tr>
+          <td>Retrieval latency</td>
+          <td class="num">
+            {num(measured.latency_p50_ms) ?? '—'} / {num(measured.latency_p95_ms) ?? '—'} ms
+          </td>
+          <td>p50 / p95, CPU embedding</td>
+        </tr>
+        <tr>
+          <td>Licence</td>
+          <td>{d.license}</td>
+          <td>{d.licenseAllowsSaaS ? 'Permits offering it as a service' : 'Prohibits offering it as a service'}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What it does well</h2>
+  <ul>{d.strengths.map((s) => <li>{s}</li>)}</ul>
+
+  <h2>Where it falls short</h2>
+  <ul>{d.limitations.map((s) => <li>{s}</li>)}</ul>
+
+  <h2>Choose it when</h2>
+  <ul>{d.bestFor.map((s) => <li>{s}</li>)}</ul>
+
+  <h2>Choose something else when</h2>
+  <ul>{d.notFor.map((s) => <li>{s}</li>)}</ul>
+
+  <Content />
+</Base>
