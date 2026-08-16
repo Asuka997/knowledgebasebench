@@ -1,6 +1,9 @@
 ---
 platformId: flowise
 name: Flowise
+verdict: >-
+  Current release does not start, and the API cannot be automated
+bestForShort: Not recommended
 version: 3.0.6
 title: Flowise 3.0.6
 description: >-

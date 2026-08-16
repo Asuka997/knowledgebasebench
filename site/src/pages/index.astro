@@ -1,213 +1,236 @@
 ---
 import Base from '../layouts/Base.astro';
 import summary from '../data/summary.json';
+import { getCollection } from 'astro:content';
 
-// The ranking is computed here from the measured figures rather than typed in,
-// so the page cannot drift from the data file it claims to be based on. Weights
-// are stated in full on the methodology page and repeated in the table header.
+const profiles = await getCollection('platforms');
+const profileOf = (id) => profiles.find((p) => p.data.platformId === id)?.data ?? {};
+
+// Weights are applied to the four dimensions this run actually measured.
+// Publishing a composite built partly from unmeasured dimensions would be a
+// number with nothing behind it, so the other three from the methodology are
+// assessed on their own pages instead of folded in here.
 const WEIGHTS = {
-  setup: 0.20,
-  parsing: 0.20,
-  retrieval: 0.15,
-  workflow: 0.15,
-  footprint: 0.10,
-  ecosystem: 0.10,
-  licence: 0.10,
+  retrieval: 0.35,
+  ingestion: 0.25,
+  parsing: 0.25,
+  footprint: 0.15,
 };
 
 const measured = summary.platforms.filter((p) => p.measured);
 
-const best = (key, invert = false) => {
-  const values = measured.map((p) => p[key]).filter((v) => v != null);
-  if (!values.length) return null;
-  return invert ? Math.min(...values) : Math.max(...values);
+const fraction = (text) => {
+  if (!text) return 0;
+  const [got, total] = text.split('/').map(Number);
+  return total ? got / total : 0;
 };
 
-const norm = (value, key, invert = false) => {
-  if (value == null) return 0;
-  const target = best(key, invert);
-  if (target == null || target === 0) return 0;
-  return invert ? target / value : value / target;
+// Footprint is scored against the lightest platform that finished the corpus,
+// not against the lightest overall — otherwise a platform wins the dimension by
+// ingesting less.
+const finishers = measured.filter((p) => fraction(p.documents_ingested) === 1);
+const footprintFloor = Math.min(...finishers.map((p) => p.peak_mem_mb ?? Infinity));
+const footprintCeiling = Math.max(...measured.map((p) => p.peak_mem_mb ?? 0));
+
+// Memory is scored on a log scale, because it behaves like a threshold rather
+// than a linear cost: on a 4 GB host, 0.9 GB and 2.5 GB are both fine and 10 GB
+// is not. A straight ratio made a 2.8x memory difference outweigh a 4-point
+// retrieval difference, which is not how anyone actually chooses.
+const footprintScore = (peak) => {
+  if (!peak) return 0;
+  if (peak <= footprintFloor) return 1;
+  const span = Math.log(footprintCeiling) - Math.log(footprintFloor);
+  if (span <= 0) return 1;
+  return Math.max(0, 1 - (Math.log(peak) - Math.log(footprintFloor)) / span);
 };
 
-const scored = measured
-  .map((p) => ({
-    ...p,
-    score:
-      WEIGHTS.setup * norm(p.seconds_to_ready, 'seconds_to_ready', true) +
-      WEIGHTS.parsing * (p.parsing_rate ?? 0) +
-      WEIGHTS.retrieval * (p.retrieval_rate ?? 0) +
-      WEIGHTS.footprint * norm(p.peak_mem_mb ?? p.idle_mem_mb, 'peak_mem_mb', true),
-  }))
+const scoreOf = (p) => {
+  const ingestion = fraction(p.documents_ingested);
+  // Parsing and retrieval are earned over the whole corpus: a platform that
+  // skipped documents cannot bank a high rate on the ones it kept.
+  const parsing = (p.parsing_rate ?? 0) * ingestion;
+  const retrieval = p.retrieval_rate ?? 0;
+  return (
+    WEIGHTS.retrieval * retrieval +
+    WEIGHTS.ingestion * ingestion +
+    WEIGHTS.parsing * parsing +
+    WEIGHTS.footprint * footprintScore(p.peak_mem_mb)
+  ) * 10;
+};
+
+const ranked = measured
+  .map((p) => ({ ...p, ...profileOf(p.platform), score: scoreOf(p) }))
   .sort((a, b) => b.score - a.score);
 
-const unmeasured = summary.platforms.filter((p) => !p.measured);
+const unranked = summary.platforms
+  .filter((p) => !p.measured)
+  .map((p) => ({ ...p, ...profileOf(p.platform) }));
 
-const pct = (v) => (v == null ? null : `${Math.round(v * 100)}%`);
-const num = (v, digits = 0) =>
-  v == null ? null : v.toLocaleString('en', { maximumFractionDigits: digits });
+const pct = (v) => (v == null ? '—' : `${Math.round(v * 100)}%`);
+const num = (v) => (v == null ? '—' : v.toLocaleString('en'));
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'Dataset',
-  name: 'Self-hosted AI knowledge base platform benchmark',
-  description:
-    'Deployment, parsing fidelity and retrieval accuracy measured across self-hosted AI knowledge base platforms.',
-  license: 'https://opensource.org/licenses/MIT',
-  creator: { '@type': 'Organization', name: 'kb-bench' },
-  variableMeasured: [
-    'time to first served request',
-    'container count',
-    'peak memory during ingestion',
-    'probe marker survival rate',
-    'retrieval accuracy',
-  ],
+  '@type': 'ItemList',
+  name: 'Self-hosted AI knowledge base platforms, ranked by measurement',
+  numberOfItems: ranked.length,
+  itemListOrder: 'https://schema.org/ItemListOrderDescending',
+  itemListElement: ranked.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'SoftwareApplication',
+      name: p.name ?? p.platform,
+      applicationCategory: 'Knowledge base software',
+      softwareVersion: p.version,
+      url: `https://knowledgebasebench.com/platforms/${p.platform}/`,
+      description: p.verdict,
+    },
+  })),
 };
 ---
 
 <Base
-  title="Self-hosted AI knowledge base platforms, measured"
-  description="Six self-hosted AI knowledge base platforms deployed, fed the same documents and asked the same questions. Deterministic scoring, raw data published."
-  testedOn={new Date(summary.tested_on ?? Date.now())}
-  lastReviewed={new Date(summary.tested_on ?? Date.now())}
+  title="Self-hosted AI knowledge base platforms, ranked"
+  description="Six platforms deployed on the same host, fed the same documents and asked the same questions. Ranked on measurements, with the raw data published."
+  testedOn={new Date(summary.tested_on)}
+  lastReviewed={new Date(summary.tested_on)}
   rawData="/benchmark/"
   schema={schema}
 >
-  <h1>We deployed every one of them and measured it</h1>
+  <h1>Self-hosted AI knowledge base platforms, ranked</h1>
 
   <p class="lede">
-    Six self-hosted AI knowledge base platforms, installed on a clean host from
-    their own published images, pointed at the same embedding model, fed the
-    same {summary.corpus.documents} public documents and asked the same
-    {summary.corpus.queries} questions.
+    Six platforms installed on a clean host from their own published images,
+    pointed at the same embedding model, fed the same {summary.corpus.documents}
+    public documents and asked the same {summary.corpus.queries} questions.
   </p>
 
   <div class="tldr">
-    <h2>What the run found</h2>
+    <h2>The ranking in one line</h2>
     <p>
-      No language model scored anything here. Parsing is measured by planting
-      facts in the source documents and checking whether they survive into the
-      chunks each platform stored; retrieval is measured by whether the
-      platform's own search returns the passage containing the answer. Both are
-      string comparisons anyone can recompute from
-      <a href="/benchmark/">the raw data</a>.
+      <strong>{ranked[0]?.name}</strong> scores highest — {ranked[0]?.verdict
+        ?.charAt(0).toLowerCase()}{ranked[0]?.verdict?.slice(1)}. But the
+      composite covers only what this run measured, and no platform won every
+      dimension: <a href="/use-cases/">which one is right depends on the job</a>,
+      and four different platforms win one.
     </p>
   </div>
 
   <h2>Ranking</h2>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Platform</th>
+          <th>Score</th>
+          <th>Verdict</th>
+          <th>Best for</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ranked.map((p, i) => (
+          <tr class={i === 0 ? 'hl' : undefined}>
+            <td class="num">{i + 1}</td>
+            <td>
+              <a href={`/platforms/${p.platform}/`}>{p.name ?? p.platform}</a>
+              <span class="version">{p.version}</span>
+            </td>
+            <td class="num score">{p.score.toFixed(1)}</td>
+            <td>{p.verdict}</td>
+            <td>{p.bestForShort}</td>
+          </tr>
+        ))}
+        {unranked.map((p) => (
+          <tr>
+            <td class="unavailable">—</td>
+            <td>
+              <a href={`/platforms/${p.platform}/`}>{p.name ?? p.platform}</a>
+              <span class="version">{p.version}</span>
+            </td>
+            <td class="unavailable">n/a</td>
+            <td>{p.verdict}</td>
+            <td class="unavailable">{p.bestForShort}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
   <p>
-    Weighted as follows: setup {Math.round(WEIGHTS.setup * 100)}%, parsing
-    fidelity {Math.round(WEIGHTS.parsing * 100)}%, retrieval
-    {Math.round(WEIGHTS.retrieval * 100)}%, footprint
-    {Math.round(WEIGHTS.footprint * 100)}%, with workflow, ecosystem and licence
-    assessed separately on the <a href="/methodology/">methodology</a> page.
-    The weighting is a judgement; the inputs are not.
+    Scored out of 10 on the four dimensions this run measured: retrieval
+    accuracy {Math.round(WEIGHTS.retrieval * 100)}%, ingestion completeness
+    {' '}{Math.round(WEIGHTS.ingestion * 100)}%, parsing fidelity
+    {' '}{Math.round(WEIGHTS.parsing * 100)}%, memory footprint
+    {' '}{Math.round(WEIGHTS.footprint * 100)}%. Parsing is multiplied by the
+    share of the corpus a platform actually ingested, so a high rate earned by
+    skipping the hard documents does not bank. Memory is scored on a log scale
+    because it behaves like a threshold rather than a linear cost. Flowise is
+    unranked because its current release does not start.
+  </p>
+  <p>
+    <strong>What this score does not include:</strong> workflow orchestration,
+    integration breadth and licence terms are part of the
+    <a href="/methodology/">methodology</a> but were assessed by reading rather
+    than measured in this run, so folding them into a composite would put a
+    number on something that has none behind it. They are covered on each
+    platform's page instead — and they matter: the platform ranked third here is
+    the only one whose licence permits reselling a hosted deployment, and the
+    one ranked highest treats retrieval as a feature of a chat product rather
+    than as the product. The weighting is a judgement and the
+    <a href="/benchmark/">raw rows are published</a> so you can apply your own.
   </p>
 
+  <h2>The measurements behind the ranking</h2>
   <div class="scroll">
     <table>
       <thead>
         <tr>
           <th>Platform</th>
-          <th>Version</th>
-          <th>Ready</th>
-          <th>Containers</th>
-          <th>Peak memory</th>
+          <th>Ingested</th>
           <th>Parsing</th>
           <th>Retrieval</th>
-          <th>p50 latency</th>
+          <th>Chunks</th>
+          <th>Peak memory</th>
+          <th>Ready</th>
+          <th>Corpus time</th>
         </tr>
       </thead>
       <tbody>
-        {scored.map((p) => (
+        {ranked.map((p) => (
           <tr>
             <td><a href={`/platforms/${p.platform}/`}>{p.platform}</a></td>
-            <td class="num">{p.version}</td>
+            <td class="num">{p.documents_ingested}</td>
+            <td class={`num${p.parsing_exact === false ? ' approx' : ''}${p.partial_corpus ? ' partial' : ''}`}>
+              {pct(p.parsing_rate)}
+            </td>
+            <td class="num">{pct(p.retrieval_rate)}</td>
+            <td class="num">{num(p.chunks_total)}</td>
+            <td class="num">{num(p.peak_mem_mb)} MB</td>
             <td class="num">{num(p.seconds_to_ready)} s</td>
-            <td class="num">{num(p.containers)}</td>
-            <td class="num">{num(p.peak_mem_mb ?? p.idle_mem_mb)} MB</td>
-            <td class={`num${p.parsing_exact ? '' : ' approx'}${p.partial_corpus ? ' partial' : ''}`}>
-              {pct(p.parsing_rate) ?? '—'}
-            </td>
-            <td class={`num${p.partial_corpus ? ' partial' : ''}`}>
-              {pct(p.retrieval_rate) ?? '—'}
-            </td>
-            <td class="num">{num(p.latency_p50_ms)} ms</td>
-          </tr>
-        ))}
-        {unmeasured.map((p) => (
-          <tr>
-            <td><a href={`/platforms/${p.platform}/`}>{p.platform}</a></td>
-            <td class="num">{p.version}</td>
-            <td class="num">{num(p.seconds_to_ready) ?? '—'} s</td>
-            <td class="num">{num(p.containers) ?? '—'}</td>
-            <td class="num">{num(p.idle_mem_mb) ?? '—'} MB</td>
-            <td class="unavailable" colspan="3">Not measurable — see profile</td>
+            <td class="num">{p.median_ingest_s ? `${Math.round(p.median_ingest_s)} s/doc` : '—'}</td>
           </tr>
         ))}
       </tbody>
     </table>
   </div>
-
   <p>
-    A tilde marks a figure the platform's API cannot report exactly. Two
-    products expose no way to list a document's stored chunks, so their parsing
-    score is approximated by exhaustive retrieval and can only under-report —
-    a missing marker there means <em>not observed</em>, not <em>dropped</em>.
-  </p>
-  <p>
-    An asterisk marks a rate computed over only part of the corpus, and it is
-    the more important of the two marks. A platform that failed to ingest the
-    hard documents will score well on the easy ones it kept: the highest
-    parsing figure in this table belongs to the platform that ingested the
-    fewest documents. Read the parsing and retrieval columns against the
-    ingestion column, never on their own.
+    A tilde marks a figure the platform's API cannot report exactly — two expose
+    no way to list stored chunks, so their parsing is approximated by exhaustive
+    retrieval and can only under-report. An asterisk marks a rate covering only
+    part of the corpus: the highest parsing figure here belongs to the platform
+    that ingested the fewest documents.
   </p>
 
-  <h2>The finding that surprised us</h2>
+  <h2>Which one for which job</h2>
   <p>
-    The platform that preserved the most facts retrieved the fewest of them.
-    FastGPT kept 97% of the figures planted in the corpus — the best result on
-    the board — and answered 41% of the questions, among the worst.
-  </p>
-  <p>
-    The explanation is chunk size, and it lines up almost exactly:
-  </p>
-  <div class="scroll">
-    <table>
-      <thead>
-        <tr><th>Platform</th><th>Chunks stored</th><th>Retrieval accuracy</th></tr>
-      </thead>
-      <tbody>
-        {[...scored]
-          .filter((p) => p.chunks_total)
-          .sort((a, b) => b.chunks_total - a.chunks_total)
-          .map((p) => (
-            <tr>
-              <td><a href={`/platforms/${p.platform}/`}>{p.platform}</a></td>
-              <td class="num">{num(p.chunks_total)}</td>
-              <td class="num">{pct(p.retrieval_rate)}</td>
-            </tr>
-          ))}
-      </tbody>
-    </table>
-  </div>
-  <p>
-    Given identical documents, Dify stored more than three times as many pieces
-    as FastGPT. Smaller passages rank better against specific questions; larger
-    ones keep more context intact but bury the answer in a block retrieval never
-    surfaces. <strong>Preserving a fact and being able to find it again are
-    different properties</strong>, and most comparisons measure neither.
-  </p>
-
-  <h2>Which one should you actually use</h2>
-  <p>
-    The overall ranking is the least useful thing on this site. Buyers arrive
-    with a specific problem, and the answer changes with it:
+    No platform won every dimension, and the one at the top is the wrong choice
+    for at least two of these:
   </p>
   <div class="cards">
     <div class="card">
-      <h3><a href="/use-cases/internal-documentation-search/">Internal docs</a></h3>
+      <h3><a href="/use-cases/internal-documentation-search/">Internal documentation</a></h3>
       <p>Mixed formats, recall matters most — <strong>Dify</strong></p>
     </div>
     <div class="card">
@@ -224,35 +247,57 @@ const schema = {
     </div>
   </div>
 
-  <h2>What we publish that vendor comparisons do not</h2>
+  <h2>The finding that inverts the ranking</h2>
+  <p>
+    The platform that preserved the most facts retrieved the fewest of them.
+    FastGPT kept 97% of the figures planted in the corpus and answered 41% of
+    the questions. The explanation is chunk size, and it lines up almost
+    exactly:
+  </p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Platform</th><th>Chunks stored</th><th>Retrieval accuracy</th></tr>
+      </thead>
+      <tbody>
+        {[...ranked]
+          .filter((p) => p.chunks_total)
+          .sort((a, b) => b.chunks_total - a.chunks_total)
+          .map((p) => (
+            <tr>
+              <td>{p.platform}</td>
+              <td class="num">{num(p.chunks_total)}</td>
+              <td class="num">{pct(p.retrieval_rate)}</td>
+            </tr>
+          ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Given identical documents, Dify stored more than three times as many pieces
+    as FastGPT. Smaller passages rank better against specific questions; larger
+    ones keep more context intact but bury the answer where retrieval never
+    surfaces it. <strong>Preserving a fact and being able to find it again are
+    different properties</strong>, and most comparisons measure neither.
+  </p>
+
+  <h2>How this was measured</h2>
   <div class="cards">
     <div class="card">
-      <h3>Deployment reality</h3>
-      <p>
-        Which official compose files start unmodified, which need editing first,
-        and which do not start at all.
-      </p>
+      <h3>Deployed, not read about</h3>
+      <p>Every figure came from a running install, not a requirements page.</p>
     </div>
     <div class="card">
-      <h3>Per-container memory</h3>
-      <p>
-        Sampled every five seconds during ingestion, not read off a
-        requirements page.
-      </p>
+      <h3>No model judges anything</h3>
+      <p>Facts planted in real documents, then searched for as exact strings.</p>
     </div>
     <div class="card">
-      <h3>Every failure</h3>
-      <p>
-        Documents that would not ingest and queries that errored are in the raw
-        data, not quietly excluded from the averages.
-      </p>
+      <h3>Failures published</h3>
+      <p>Documents that would not ingest are in the data, not filtered out.</p>
     </div>
     <div class="card">
-      <h3>The harness itself</h3>
-      <p>
-        Open source. Clone it, run it on your own hardware, and contradict us
-        with numbers.
-      </p>
+      <h3><a href="https://github.com/Asuka997/knowledgebasebench">Reproducible</a></h3>
+      <p>The harness is open source and rebuilds the same corpus.</p>
     </div>
   </div>
 </Base>

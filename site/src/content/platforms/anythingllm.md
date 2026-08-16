@@ -1,6 +1,9 @@
 ---
 platformId: anythingllm
 name: AnythingLLM
+verdict: >-
+  Smallest footprint by far, but failed on five of eleven documents
+bestForShort: Small documents, small host
 version: 1.16.0
 title: AnythingLLM 1.16.0
 description: >-

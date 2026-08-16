@@ -1,6 +1,9 @@
 ---
 platformId: dify
 name: Dify
+verdict: >-
+  Best overall: ingested everything and retrieved the most answers
+bestForShort: Internal documentation search
 version: 1.16.1
 title: Dify 1.16.1
 description: >-

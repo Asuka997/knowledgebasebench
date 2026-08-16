@@ -21,6 +21,11 @@ const platforms = defineCollection({
     // numbers under this one's heading.
     platformId: z.string(),
     name: z.string(),
+    // The one line a reader scanning the ranking will actually read. Required,
+    // because a comparison table that shows only numbers makes the reader do
+    // the comparing — which is the job the site exists to do for them.
+    verdict: z.string().max(90),
+    bestForShort: z.string().max(40),
     version: z.string(),
     license: z.string(),
     licenseAllowsSaaS: z.boolean(),

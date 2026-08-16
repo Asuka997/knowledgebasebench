@@ -311,3 +311,23 @@ td:first-child { color: var(--ink); font-weight: 550; }
 }
 .card h3 { margin: 0 0 6px; }
 .card p { font-size: 14px; margin: 0; color: var(--ink-2); }
+
+/* ---------- ranking ---------- */
+
+/* The score is the column a reader scans first, so it gets the weight. */
+.score {
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--accent);
+}
+
+tr.hl .score { color: var(--accent-2); }
+
+.version {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+  font-weight: 400;
+  margin-top: 2px;
+}
