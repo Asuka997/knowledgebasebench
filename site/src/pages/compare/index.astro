@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import summary from '../../data/summary.json';
+import { getCollection } from 'astro:content';
+
+const entries = await getCollection('comparisons');
+const comparisons = entries.sort((x, y) => x.data.title.localeCompare(y.data.title));
+---
+
+<Base
+  title="Head-to-head comparisons"
+  description="Each pair run on the same host, against the same documents, with the same embedding model — so the figures are directly comparable."
+  testedOn={new Date(summary.tested_on)}
+  lastReviewed={new Date(summary.tested_on)}
+  rawData="/benchmark/"
+>
+  <h1>Head to head</h1>
+
+  <p class="lede">
+    Every platform on this site was measured in the same run, so any two of them
+    can be compared without adjusting for hardware, documents or embedding
+    model. These pages do that for the pairings buyers actually weigh.
+  </p>
+
+  <div class="tldr">
+    <h2>How to read these</h2>
+    <p>
+      Each page opens with the answer, then shows the measurements behind it and
+      computes which platform won each row from the data rather than asserting
+      it. Where a figure is unreliable — a latency number distorted by a
+      background queue, a rate covering only part of the corpus — the page says
+      so instead of quietly using it.
+    </p>
+  </div>
+
+  <div class="cards">
+    {comparisons.map((c) => (
+      <div class="card">
+        <h3><a href={`/compare/${c.id.replace(/\.mdx?$/, '')}/`}>{c.data.title}</a></h3>
+        <p>{c.data.description}</p>
+      </div>
+    ))}
+  </div>
+
+  <h2>A pairing you will not find here</h2>
+  <p>
+    Flowise appears on the <a href="/">ranking</a> with deployment figures only.
+    Its current published image does not start, and the open-source build offers
+    no way to obtain an API credential without a browser, so there is nothing to
+    compare it against on retrieval or parsing. The
+    <a href="/platforms/flowise/">platform page</a> sets out both findings.
+  </p>
+</Base>

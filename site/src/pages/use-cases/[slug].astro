@@ -1,0 +1,105 @@
+---
+import Base from '../../layouts/Base.astro';
+import summary from '../../data/summary.json';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('useCases');
+  return entries.map((entry) => ({
+    params: { slug: entry.id.replace(/\.mdx?$/, '') },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+const d = entry.data;
+
+const find = (name) => summary.platforms.find((p) => p.platform === name) ?? {};
+const pick = find(d.recommended);
+
+const pct = (v) => (v == null ? '—' : `${Math.round(v * 100)}%`);
+const num = (v) => (v == null ? '—' : v.toLocaleString('en'));
+
+// The recommendation has to be answerable straight from the measurements that
+// justify it, so the page shows those figures next to the name rather than
+// asking a reader to go and check.
+const rows = [d.recommended, ...d.runnersUp].map((name) => ({
+  name,
+  ...find(name),
+}));
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: d.title,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `${d.recommended}. ${d.description}`,
+      },
+    },
+  ],
+};
+---
+
+<Base
+  title={d.title}
+  description={d.description}
+  testedOn={d.testedOn}
+  lastReviewed={d.lastReviewed}
+  rawData={d.rawData}
+  schema={schema}
+>
+  <h1>{d.title}</h1>
+
+  <div class="tldr">
+    <h2>Short answer</h2>
+    <p><strong>{d.recommended}</strong> — {d.description}</p>
+  </div>
+
+  <h2>What this use case actually needs</h2>
+  <ul>{d.criteria.map((c) => <li>{c}</li>)}</ul>
+
+  <h2>How the candidates measured up</h2>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>Documents ingested</th>
+          <th>Parsing</th>
+          <th>Retrieval</th>
+          <th>Peak memory</th>
+          <th>Ready</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr class={r.name === d.recommended ? 'hl' : undefined}>
+            <td><a href={`/platforms/${r.name}/`}>{r.name}</a></td>
+            <td class="num">{r.documents_ingested || '—'}</td>
+            <td class={`num${r.parsing_exact === false ? ' approx' : ''}${r.partial_corpus ? ' partial' : ''}`}>
+              {pct(r.parsing_rate)}
+            </td>
+            <td class="num">{pct(r.retrieval_rate)}</td>
+            <td class="num">{num(r.peak_mem_mb)} MB</td>
+            <td class="num">{num(r.seconds_to_ready)} s</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Every figure comes from the same run against the same documents, so these
+    are directly comparable. The full per-document and per-query rows are in
+    <a href="/benchmark/">the raw data</a>.
+  </p>
+
+  <Content />
+
+  <h2>Where this recommendation stops applying</h2>
+  <ul>{d.notWhen.map((c) => <li>{c}</li>)}</ul>
+</Base>

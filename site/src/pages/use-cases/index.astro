@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import summary from '../../data/summary.json';
+import { getCollection } from 'astro:content';
+
+const entries = await getCollection('useCases');
+const useCases = entries.sort((x, y) => x.data.title.localeCompare(y.data.title));
+---
+
+<Base
+  title="Which platform for which job"
+  description="The overall ranking is the least useful thing here. These pages answer the question buyers actually arrive with."
+  testedOn={new Date(summary.tested_on)}
+  lastReviewed={new Date(summary.tested_on)}
+  rawData="/benchmark/"
+>
+  <h1>Which platform for which job</h1>
+
+  <p class="lede">
+    No platform here won every dimension, and the one that came first overall is
+    the wrong choice for at least two of the jobs below. These pages start from
+    the problem rather than from the ranking.
+  </p>
+
+  <div class="tldr">
+    <h2>Why the overall ranking is not the answer</h2>
+    <p>
+      Dify retrieved the most answers, so it heads the table. But FastGPT
+      preserved figures far more accurately, AnythingLLM runs in a fraction of
+      the memory, and RAGFlow is the only one with a licence permitting resale.
+      A single ordering cannot carry that, and pretending otherwise would make
+      this site less useful, not more.
+    </p>
+  </div>
+
+  <div class="cards">
+    {useCases.map((u) => (
+      <div class="card">
+        <h3><a href={`/use-cases/${u.id.replace(/\.mdx?$/, '')}/`}>{u.data.title}</a></h3>
+        <p>
+          <strong>{u.data.recommended}</strong> — {u.data.description}
+        </p>
+      </div>
+    ))}
+  </div>
+
+  <h2>Every recommendation states where it stops</h2>
+  <p>
+    Each page ends with the conditions under which its own recommendation no
+    longer holds. That section is required rather than optional: advice without
+    a boundary eventually gets applied where it does not apply, and the reader
+    who needs the exception is exactly the one a comparison site owes it to.
+  </p>
+</Base>

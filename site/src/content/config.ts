@@ -62,6 +62,10 @@ const useCases = defineCollection({
     recommended: z.string(),
     runnersUp: z.array(z.string()),
     criteria: z.array(z.string()),
+    // Required, not optional. A recommendation without its boundary is advice
+    // that will eventually be applied where it does not hold, and the page
+    // should not be publishable without stating where that is.
+    notWhen: z.array(z.string()),
   }),
 });
 

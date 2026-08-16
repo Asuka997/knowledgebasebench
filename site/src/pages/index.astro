@@ -164,6 +164,66 @@ const schema = {
     ingestion column, never on their own.
   </p>
 
+  <h2>The finding that surprised us</h2>
+  <p>
+    The platform that preserved the most facts retrieved the fewest of them.
+    FastGPT kept 97% of the figures planted in the corpus — the best result on
+    the board — and answered 41% of the questions, among the worst.
+  </p>
+  <p>
+    The explanation is chunk size, and it lines up almost exactly:
+  </p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Platform</th><th>Chunks stored</th><th>Retrieval accuracy</th></tr>
+      </thead>
+      <tbody>
+        {[...scored]
+          .filter((p) => p.chunks_total)
+          .sort((a, b) => b.chunks_total - a.chunks_total)
+          .map((p) => (
+            <tr>
+              <td><a href={`/platforms/${p.platform}/`}>{p.platform}</a></td>
+              <td class="num">{num(p.chunks_total)}</td>
+              <td class="num">{pct(p.retrieval_rate)}</td>
+            </tr>
+          ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Given identical documents, Dify stored more than three times as many pieces
+    as FastGPT. Smaller passages rank better against specific questions; larger
+    ones keep more context intact but bury the answer in a block retrieval never
+    surfaces. <strong>Preserving a fact and being able to find it again are
+    different properties</strong>, and most comparisons measure neither.
+  </p>
+
+  <h2>Which one should you actually use</h2>
+  <p>
+    The overall ranking is the least useful thing on this site. Buyers arrive
+    with a specific problem, and the answer changes with it:
+  </p>
+  <div class="cards">
+    <div class="card">
+      <h3><a href="/use-cases/internal-documentation-search/">Internal docs</a></h3>
+      <p>Mixed formats, recall matters most — <strong>Dify</strong></p>
+    </div>
+    <div class="card">
+      <h3><a href="/use-cases/financial-and-contract-documents/">Contracts and statements</a></h3>
+      <p>A figure must survive exactly — <strong>FastGPT</strong></p>
+    </div>
+    <div class="card">
+      <h3><a href="/use-cases/low-memory-self-hosting/">A small VPS</a></h3>
+      <p>Under a gigabyte, small documents — <strong>AnythingLLM</strong></p>
+    </div>
+    <div class="card">
+      <h3><a href="/use-cases/scripted-deployment/">Provisioned by CI</a></h3>
+      <p>Everything scriptable, no browser — <strong>FastGPT</strong></p>
+    </div>
+  </div>
+
   <h2>What we publish that vendor comparisons do not</h2>
   <div class="cards">
     <div class="card">
